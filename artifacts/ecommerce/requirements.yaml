@@ -1,0 +1,25 @@
+packages:
+  "framer-motion": "For premium page transitions and scroll animations"
+  "react-hook-form": "For robust address and payment form handling"
+  "@hookform/resolvers": "For Zod validation integration with forms"
+  "recharts": "For the admin dashboard analytics charts"
+  "zustand": "For simple global UI state management (cart drawer)"
+  "date-fns": "For formatting human-readable dates in order history"
+  "clsx": "For conditional class name merging"
+  "tailwind-merge": "For merging tailwind classes safely"
+
+images:
+  - path: "artifacts/ecommerce/public/images/logo.png"
+    description: "A minimal, modern, abstract geometric logo mark for a premium e-commerce brand, indigo and blue gradient on a transparent background"
+    aspect_ratio: "1:1"
+  - path: "artifacts/ecommerce/public/images/hero-bg.png"
+    description: "A stunning, highly polished abstract 3D fluid composition with soft lighting, subtle indigo, teal, and pastel accents, ideal for a modern e-commerce hero banner background"
+    aspect_ratio: "16:9"
+  - path: "artifacts/ecommerce/public/images/pattern.png"
+    description: "Subtle geometric dot pattern in very light gray, seamless texture for backgrounds"
+    aspect_ratio: "1:1"
+
+notes:
+  - Using X-Session-Id header for cart and order session management since full auth isn't specified in schema
+  - Using generated React Query hooks from @workspace/api-client-react
+  - Admin panel mounted at /admin

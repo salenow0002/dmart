@@ -1,0 +1,30 @@
+import { type ClassValue, clsx } from "clsx";
+import { twMerge } from "tailwind-merge";
+
+export function cn(...inputs: ClassValue[]) {
+  return twMerge(clsx(inputs));
+}
+
+export function getSessionId() {
+  if (typeof window === "undefined") return "server-session";
+  let id = localStorage.getItem("ecom_session_id");
+  if (!id) {
+    id = crypto.randomUUID();
+    localStorage.setItem("ecom_session_id", id);
+  }
+  return id;
+}
+
+export function getAuthHeaders() {
+  return {
+    "X-Session-Id": getSessionId(),
+    "Content-Type": "application/json",
+  };
+}
+
+export function formatCurrency(amount: number) {
+  return new Intl.NumberFormat("en-US", {
+    style: "currency",
+    currency: "USD",
+  }).format(amount);
+}
