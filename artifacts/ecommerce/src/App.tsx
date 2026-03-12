@@ -11,6 +11,7 @@ import AddressPage from "@/pages/checkout/address";
 import PaymentPage from "@/pages/checkout/payment";
 import OrdersPage from "@/pages/orders";
 import OrderDetailsPage from "@/pages/order-details";
+import WishlistPage from "@/pages/wishlist";
 import AdminDashboard from "@/pages/admin/dashboard";
 import AdminProducts from "@/pages/admin/products";
 import AdminOrders from "@/pages/admin/orders";
@@ -23,6 +24,9 @@ function Router() {
       <Route path="/" component={Home} />
       <Route path="/product/:id" component={ProductDetails} />
       
+      {/* Wishlist */}
+      <Route path="/wishlist" component={WishlistPage} />
+
       {/* Checkout Flow */}
       <Route path="/checkout/address" component={AddressPage} />
       <Route path="/checkout/payment" component={PaymentPage} />

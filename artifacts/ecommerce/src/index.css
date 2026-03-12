@@ -57,8 +57,8 @@
   --popover-foreground: 222 47% 11%;
   --popover-border: 214 32% 91%;
   
-  --primary: 243 75% 59%; /* Indigo 600 */
-  --primary-foreground: 210 40% 98%;
+  --primary: 219 92% 56%; /* Flipkart Blue #2874f0 */
+  --primary-foreground: 0 0% 100%;
   
   --secondary: 210 40% 96.1%;
   --secondary-foreground: 222.2 47.4% 11.2%;
@@ -66,8 +66,8 @@
   --muted: 210 40% 96.1%;
   --muted-foreground: 215.4 16.3% 46.9%;
   
-  --accent: 262 83% 58%; /* Purple accent */
-  --accent-foreground: 210 40% 98%;
+  --accent: 24 96% 54%; /* Orange #fb641b */
+  --accent-foreground: 0 0% 100%;
   
   --destructive: 0 84.2% 60.2%;
   --destructive-foreground: 210 40% 98%;
