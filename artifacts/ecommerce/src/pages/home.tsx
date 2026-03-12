@@ -86,13 +86,13 @@ export default function Home() {
             <div className="max-w-2xl">
               <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
                 <span className="inline-block py-1 px-3 rounded-full bg-primary/10 text-primary font-semibold text-sm mb-6 border border-primary/20">
-                  New Collection 2025
+                  🌰 100% Natural & Fresh
                 </span>
                 <h1 className="text-5xl md:text-7xl font-display font-bold tracking-tight text-foreground leading-[1.1] mb-6">
-                  Elevate Your <br/><span className="text-gradient">Everyday Style</span>
+                  Premium <br/><span className="text-gradient">Dry Fruits</span>
                 </h1>
                 <p className="text-lg md:text-xl text-muted-foreground mb-8 max-w-lg leading-relaxed">
-                  Discover our curated collection of premium essentials designed to blend seamlessly into your modern life.
+                  Shop the finest dry fruits, nuts and superfoods — almonds, cashews, pistachios, walnuts and more. Fresh, natural, and delivered to your door.
                 </p>
                 <div className="flex flex-wrap gap-4">
                   <Link href="#products" className="px-8 py-4 rounded-xl bg-primary text-white font-semibold shadow-lg shadow-primary/30 hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex items-center gap-2">
@@ -122,7 +122,7 @@ export default function Home() {
                 <Link key={cat.id} href={`/?category_id=${cat.id}`} className="group relative aspect-[4/5] rounded-2xl overflow-hidden bg-muted">
                   {/* Category stock photos */}
                   <img 
-                    src={`https://images.unsplash.com/photo-${1500000000000 + i}?w=400&q=80`} 
+                    src={cat.imageUrl || `https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400&q=80`} 
                     alt={cat.name}
                     className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
                   />
@@ -182,9 +182,9 @@ export default function Home() {
         <section className="py-24 bg-primary text-primary-foreground relative overflow-hidden">
           <div className="absolute inset-0 opacity-10 bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-white via-transparent to-transparent" />
           <div className="max-w-4xl mx-auto px-4 text-center relative z-10">
-            <h2 className="text-4xl font-display font-bold mb-4">Join the Club</h2>
+            <h2 className="text-4xl font-display font-bold mb-4">Get Exclusive Offers</h2>
             <p className="text-primary-foreground/80 text-lg mb-8 max-w-2xl mx-auto">
-              Subscribe to get special offers, free giveaways, and once-in-a-lifetime deals.
+              Subscribe to get special offers on premium dry fruits, seasonal deals, and healthy living tips.
             </p>
             <form className="flex flex-col sm:flex-row gap-3 max-w-md mx-auto" onSubmit={e => e.preventDefault()}>
               <input 
@@ -203,8 +203,8 @@ export default function Home() {
       <footer className="bg-foreground text-muted py-12 text-sm">
         <div className="max-w-7xl mx-auto px-4 grid grid-cols-2 md:grid-cols-4 gap-8">
           <div>
-            <h3 className="font-bold text-white mb-4 text-lg font-display">Aura.</h3>
-            <p className="text-muted/60 leading-relaxed">Premium e-commerce experience crafted with attention to every detail.</p>
+            <h3 className="font-bold text-white mb-4 text-lg font-display">DryFruits Store</h3>
+            <p className="text-muted/60 leading-relaxed">Premium natural dry fruits — almonds, cashews, pistachios, walnuts & more. 100% fresh & healthy.</p>
           </div>
           <div>
             <h4 className="font-bold text-white mb-4">Shop</h4>

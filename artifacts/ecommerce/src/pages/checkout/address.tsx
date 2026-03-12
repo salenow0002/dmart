@@ -34,7 +34,7 @@ export default function AddressPage() {
 
   const form = useForm<FormValues>({
     resolver: zodResolver(addressSchema),
-    defaultValues: { isDefault: false, country: "US" }
+    defaultValues: { isDefault: false, country: "India" }
   });
 
   const onSubmit = (values: FormValues) => {

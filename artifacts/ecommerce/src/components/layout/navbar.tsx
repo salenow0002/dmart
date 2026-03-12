@@ -16,7 +16,7 @@ export function Navbar() {
           <div className="flex items-center gap-8">
             <Link href="/" className="flex items-center gap-2 hover:opacity-80 transition-opacity">
               <img src={`${import.meta.env.BASE_URL}images/logo.png`} alt="Logo" className="w-10 h-10 object-contain drop-shadow-sm" />
-              <span className="text-2xl font-display font-bold tracking-tight text-gradient hidden sm:block">Aura</span>
+              <span className="text-2xl font-display font-bold tracking-tight text-gradient hidden sm:block">DryFruits Store</span>
             </Link>
             
             <nav className="hidden md:flex gap-6">
