@@ -185,8 +185,9 @@ export default function AddressPage() {
             0%   { transform: translateX(0); }
             100% { transform: translateX(-50%); }
           }
-          .marquee-courier { animation: marquee-courier 12s linear infinite; }
+          .marquee-courier { animation: marquee-courier 18s linear infinite; }
           .marquee-courier:hover { animation-play-state: paused; }
+          .courier-card img { object-fit: contain; }
         `}</style>
         <div className="mt-3 bg-white rounded-lg border border-gray-200 px-3 py-2.5">
           <p className="text-[10px] font-bold text-gray-500 uppercase tracking-wide mb-2.5 flex items-center gap-1">
@@ -195,19 +196,65 @@ export default function AddressPage() {
           <div className="overflow-hidden w-full">
             <div className="marquee-courier flex gap-3 w-max">
               {[...Array(2)].flatMap(() => [
-                { name: "Delhivery", emoji: "🔴", color: "#d7263d", bg: "#fff0f0", border: "#ffc0c8" },
-                { name: "BlueDart",  emoji: "🔵", color: "#0044cc", bg: "#e8f0fe", border: "#9ab8f5" },
-                { name: "DTDC",      emoji: "🟡", color: "#b8860b", bg: "#fffde7", border: "#ffe082" },
-                { name: "Ekart",     emoji: "🟠", color: "#e65100", bg: "#fff3e0", border: "#ffcc80" },
-                { name: "FedEx",     emoji: "🟣", color: "#4d148c", bg: "#f3eaff", border: "#c9a0ff" },
+                {
+                  name: "Delhivery", color: "#d7263d", bg: "#fff0f0", border: "#ffc0c8",
+                  logo: (
+                    <svg viewBox="0 0 120 36" width="72" height="22">
+                      <rect x="0" y="8" width="8" height="8" rx="2" fill="#d7263d"/>
+                      <rect x="0" y="18" width="8" height="8" rx="2" fill="#d7263d"/>
+                      <rect x="10" y="3" width="8" height="8" rx="2" fill="#d7263d" opacity="0.6"/>
+                      <text x="22" y="22" fontFamily="Arial Black,sans-serif" fontSize="13" fontWeight="900" fill="#d7263d" letterSpacing="-0.5">Delhivery</text>
+                    </svg>
+                  )
+                },
+                {
+                  name: "BlueDart", color: "#00357a", bg: "#e8f2ff", border: "#9ab8f5",
+                  logo: (
+                    <svg viewBox="0 0 110 36" width="72" height="22">
+                      <polygon points="4,18 14,6 14,30" fill="#f47920"/>
+                      <text x="18" y="16" fontFamily="Arial,sans-serif" fontSize="9" fontWeight="900" fill="#00357a">BLUE</text>
+                      <text x="18" y="27" fontFamily="Arial,sans-serif" fontSize="9" fontWeight="900" fill="#f47920">DART</text>
+                    </svg>
+                  )
+                },
+                {
+                  name: "DTDC", color: "#c8102e", bg: "#fff8e1", border: "#ffe082",
+                  logo: (
+                    <svg viewBox="0 0 80 36" width="60" height="22">
+                      <rect x="0" y="6" width="80" height="24" rx="3" fill="#ffcd00"/>
+                      <text x="8" y="23" fontFamily="Arial Black,sans-serif" fontSize="14" fontWeight="900" fill="#c8102e" letterSpacing="1">DTDC</text>
+                    </svg>
+                  )
+                },
+                {
+                  name: "Ekart", color: "#047a3c", bg: "#e8f5e9", border: "#a5d6a7",
+                  logo: (
+                    <svg viewBox="0 0 90 36" width="66" height="22">
+                      <rect x="0" y="4" width="32" height="28" rx="4" fill="#047a3c"/>
+                      <text x="5" y="24" fontFamily="Arial Black,sans-serif" fontSize="18" fontWeight="900" fill="white">e</text>
+                      <text x="36" y="23" fontFamily="Arial,sans-serif" fontSize="11" fontWeight="700" fill="#047a3c">kart</text>
+                    </svg>
+                  )
+                },
+                {
+                  name: "FedEx", color: "#4d148c", bg: "#f5f0ff", border: "#c9a0ff",
+                  logo: (
+                    <svg viewBox="0 0 100 36" width="68" height="22">
+                      <text x="0" y="25" fontFamily="Arial Black,sans-serif" fontSize="22" fontWeight="900" fill="#4d148c">Fed</text>
+                      <text x="44" y="25" fontFamily="Arial Black,sans-serif" fontSize="22" fontWeight="900" fill="#f47920">Ex</text>
+                    </svg>
+                  )
+                },
               ]).map((c, i) => (
                 <div
                   key={i}
-                  className="flex flex-col items-center justify-center gap-1 rounded-xl border shrink-0"
-                  style={{ width: 70, height: 56, background: c.bg, borderColor: c.border }}
+                  className="courier-card flex flex-col items-center justify-center gap-1 rounded-xl border shrink-0 px-2"
+                  style={{ width: 88, height: 58, background: c.bg, borderColor: c.border }}
                 >
-                  <span className="text-lg leading-none">{c.emoji}</span>
-                  <span className="text-[9px] font-bold leading-none text-center" style={{ color: c.color }}>{c.name}</span>
+                  <div className="flex items-center justify-center w-full h-8">
+                    {c.logo}
+                  </div>
+                  <span className="text-[8px] font-semibold tracking-wide" style={{ color: c.color }}>{c.name}</span>
                 </div>
               ))}
             </div>
