@@ -8,32 +8,12 @@ import { useSettingsStore } from "@/store/use-settings-store";
 
 function DmartLogo() {
   return (
-    <div className="flex flex-col items-start select-none" style={{ lineHeight: 1 }}>
-      {/* D▲Mart™ row */}
-      <div className="flex items-center gap-0" style={{ fontFamily: 'Arial Black, Arial, sans-serif' }}>
-        <span style={{ color: '#fff', fontSize: 26, fontWeight: 900, letterSpacing: -1 }}>D</span>
-        {/* Tree / Triangle symbol */}
-        <svg width="18" height="22" viewBox="0 0 18 22" fill="none" xmlns="http://www.w3.org/2000/svg" style={{ margin: '0 1px' }}>
-          <polygon points="9,1 17,14 1,14" fill="#fff" />
-          <polygon points="9,7 15,18 3,18" fill="#006B3F" />
-          <rect x="7" y="14" width="4" height="7" fill="#fff" />
-        </svg>
-        <span style={{ color: '#fff', fontSize: 26, fontWeight: 900, letterSpacing: -1 }}>Mart</span>
-        <sup style={{ color: '#fff', fontSize: 9, fontWeight: 700, marginTop: -10, marginLeft: 1 }}>™</sup>
-      </div>
-      {/* ready row */}
-      <div style={{ position: 'relative', marginTop: 1 }}>
-        <span style={{
-          color: '#F7941D',
-          fontSize: 13,
-          fontWeight: 700,
-          fontStyle: 'italic',
-          letterSpacing: 0.5,
-          fontFamily: 'Arial, sans-serif',
-          borderBottom: '2.5px solid #F7941D',
-          paddingBottom: 1,
-        }}>ready</span>
-      </div>
+    <div className="bg-white rounded-md px-2 py-1 flex items-center justify-center" style={{ minWidth: 90 }}>
+      <img
+        src={`${import.meta.env.BASE_URL}images/dmart-logo.avif`}
+        alt="DMart Ready"
+        className="h-10 w-auto object-contain"
+      />
     </div>
   );
 }
