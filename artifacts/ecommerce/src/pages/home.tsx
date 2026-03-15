@@ -1,5 +1,6 @@
 import { Navbar } from "@/components/layout/navbar";
 import { CartDrawer } from "@/components/layout/cart-drawer";
+import { BottomNav } from "@/components/layout/bottom-nav";
 import { Footer } from "@/components/layout/footer";
 import { useListProducts, useListCategories } from "@workspace/api-client-react";
 import { getAuthHeaders, formatCurrency } from "@/lib/utils";
@@ -142,6 +143,7 @@ export default function Home() {
     <div className="min-h-screen bg-[#f1f3f6] flex flex-col">
       <Navbar />
       <CartDrawer />
+      <BottomNav />
 
       <div className="bg-white shadow-sm sticky top-14 sm:top-16 z-40 border-b border-gray-100">
         <div className="max-w-7xl mx-auto px-4">
@@ -162,7 +164,7 @@ export default function Home() {
         </div>
       </div>
 
-      <main className="flex-1 max-w-7xl mx-auto w-full px-3 sm:px-6 py-4">
+      <main className="flex-1 max-w-7xl mx-auto w-full px-3 sm:px-6 py-4 pb-20 sm:pb-4">
         <BannerCarousel />
 
         {featuredProducts.length > 0 && (
@@ -190,6 +192,12 @@ export default function Home() {
                       </Link>
                       <div className="p-2 flex flex-col flex-1">
                         <Link href={`/product/${product.id}`} className="text-xs text-gray-800 hover:text-[#006B3F] line-clamp-2 font-medium">{product.name}</Link>
+                        <div className="flex items-center gap-1 mt-1">
+                          <span className="inline-flex items-center gap-0.5 bg-[#006B3F] text-white text-[9px] font-bold px-1 py-0.5 rounded">
+                            {product.rating || 4.5} <Star className="w-2 h-2 fill-white" />
+                          </span>
+                          <span className="text-[9px] text-gray-400">({(6000 + (product.id * 137) % 4000).toLocaleString('en-IN')})</span>
+                        </div>
                         <div className="flex items-baseline gap-1 mt-1">
                           <span className="text-sm font-bold text-gray-900">{formatCurrency(product.price)}</span>
                           {product.originalPrice && <span className="text-[10px] text-gray-400 line-through">{formatCurrency(product.originalPrice)}</span>}

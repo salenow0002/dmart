@@ -270,7 +270,26 @@ export default function ProductDetails() {
       <Navbar />
       <CartDrawer />
 
-      <main className="flex-1 py-4">
+      {/* Mobile sticky CTA bar */}
+      {product && (
+        <div className="md:hidden fixed bottom-0 left-0 right-0 z-50 bg-white border-t border-gray-200 shadow-[0_-2px_8px_rgba(0,0,0,0.1)] px-3 py-2 flex gap-2">
+          <div className="flex items-center border border-gray-300 rounded shrink-0">
+            <button onClick={() => setQuantity(Math.max(1, quantity - 1))} className="px-3 py-2.5 hover:text-[#006B3F] text-gray-600"><Minus className="w-4 h-4" /></button>
+            <span className="w-8 text-center font-bold text-sm text-gray-800">{quantity}</span>
+            <button onClick={() => setQuantity(Math.min(product.stock, quantity + 1))} className="px-3 py-2.5 hover:text-[#006B3F] text-gray-600"><Plus className="w-4 h-4" /></button>
+          </div>
+          <button onClick={handleAddToCart} disabled={addToCart.isPending || product.stock === 0}
+            className="flex-1 py-2.5 bg-[#F7941D] hover:bg-[#e8870f] text-white font-bold rounded text-sm flex items-center justify-center gap-1.5 disabled:opacity-50">
+            <ShoppingCart className="w-4 h-4" /> ADD TO CART
+          </button>
+          <button onClick={handleBuyNow} disabled={addToCart.isPending || product.stock === 0}
+            className="flex-1 py-2.5 bg-[#E85D04] hover:bg-orange-600 text-white font-bold rounded text-sm disabled:opacity-50">
+            BUY NOW
+          </button>
+        </div>
+      )}
+
+      <main className="flex-1 py-4 pb-24 md:pb-4">
         <div className="max-w-6xl mx-auto px-3 sm:px-6">
 
           {/* Breadcrumb */}
@@ -335,22 +354,6 @@ export default function ProductDetails() {
                       </div>
                     )}
 
-                    {/* Mobile CTA */}
-                    <div className="mt-4 w-full max-w-sm flex flex-col gap-2 md:hidden">
-                      <div className="flex items-center border border-gray-300 rounded w-28 mx-auto">
-                        <button onClick={() => setQuantity(Math.max(1, quantity - 1))} className="flex-1 flex justify-center py-2 hover:text-[#006B3F]"><Minus className="w-4 h-4" /></button>
-                        <span className="w-8 text-center font-bold text-sm">{quantity}</span>
-                        <button onClick={() => setQuantity(Math.min(product.stock, quantity + 1))} className="flex-1 flex justify-center py-2 hover:text-[#006B3F]"><Plus className="w-4 h-4" /></button>
-                      </div>
-                      <button onClick={handleAddToCart} disabled={addToCart.isPending || product.stock === 0}
-                        className="w-full py-3 bg-[#F7941D] hover:bg-[#e8870f] text-white font-bold rounded flex items-center justify-center gap-2 disabled:opacity-50">
-                        <ShoppingCart className="w-4 h-4" /> ADD TO CART
-                      </button>
-                      <button onClick={handleBuyNow} disabled={addToCart.isPending || product.stock === 0}
-                        className="w-full py-3 bg-[#E85D04] hover:bg-orange-600 text-white font-bold rounded disabled:opacity-50">
-                        BUY NOW
-                      </button>
-                    </div>
                   </div>
 
                   {/* Product Info */}
@@ -414,7 +417,7 @@ export default function ProductDetails() {
                       <p className="text-sm text-gray-600 leading-relaxed">{product.description}</p>
                     </div>
 
-                    {/* Desktop CTA */}
+                    {/* CTA — shown on desktop inline, hidden on mobile (sticky bar used instead) */}
                     <div className="hidden md:flex items-end gap-4 pt-4 border-t border-gray-100 mt-auto">
                       <div className="flex items-center border-2 border-gray-200 rounded overflow-hidden">
                         <button onClick={() => setQuantity(Math.max(1, quantity - 1))} className="px-3 py-2 hover:bg-gray-50 text-gray-700"><Minus className="w-4 h-4" /></button>
