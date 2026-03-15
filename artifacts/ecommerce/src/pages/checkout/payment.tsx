@@ -250,7 +250,7 @@ export default function PaymentPage() {
           </p>
           <div className="overflow-hidden w-full">
             <div className="marquee-pay flex gap-2.5 w-max">
-              {[...Array(2)].flatMap((_, ri) => [
+              {[...Array(2)].flatMap(() => [
                 {
                   name: "PhonePe", bg: "#f3eaff", border: "#d9b8ff",
                   logo: (
@@ -320,7 +320,7 @@ export default function PaymentPage() {
                 },
               ]).map((p, i) => (
                 <div
-                  key={`${ri}-${i}`}
+                  key={i}
                   className="flex flex-col items-center justify-center gap-1 rounded-xl border shrink-0 px-2"
                   style={{ width: 90, height: 60, background: p.bg, borderColor: p.border }}
                 >
