@@ -48,12 +48,12 @@ export default function AdminLogin() {
           )}
 
           <div>
-            <label className="text-sm font-medium text-gray-700 block mb-1.5">Username</label>
+            <label className="text-sm font-medium text-gray-700 block mb-1.5">Email / Username</label>
             <div className="relative">
               <User className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
               <input
                 type="text" value={username} onChange={e => setUsername(e.target.value)}
-                placeholder="admin" required
+                placeholder="your@email.com" required
                 className="w-full pl-10 pr-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#E31E24]/20 focus:border-[#E31E24] outline-none text-sm"
               />
             </div>
@@ -81,7 +81,7 @@ export default function AdminLogin() {
           </button>
 
           <div className="text-center text-xs text-gray-400 pt-2">
-            Default: <span className="font-mono bg-gray-100 px-1.5 py-0.5 rounded">admin</span> / <span className="font-mono bg-gray-100 px-1.5 py-0.5 rounded">admin123</span>
+            Login with your email & password
           </div>
         </form>
       </div>
