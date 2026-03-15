@@ -1,0 +1,651 @@
+Build a complete full-stack ecommerce web application in Replit using React for the frontend and a simple backend/database for admin management.
+
+Important:
+- Do NOT copy any copyrighted brand assets, logos, product images, or trademarked text from the reference website.
+- Create an original ecommerce website inspired by the same layout feel and discount-retail shopping experience.
+- The project must be fully responsive and production-style.
+- The code should be clean, modular, and easy to edit inside Replit.
+
+Tech Stack:
+Frontend:
+- React
+- React Router
+- Context API or Redux Toolkit for state management
+- Responsive CSS or Tailwind CSS
+- Reusable components
+
+Backend:
+- Node.js + Express
+- REST API
+- Database: PostgreSQL preferred, or SQLite if easier for Replit
+- File upload support for CSV import
+- Admin authentication with secure login
+- Store settings API
+- Analytics API
+
+Core Goal:
+Build a modern ecommerce React app with a customer-facing storefront and a powerful admin panel.
+
+Main Modules:
+1. Customer Website
+2. Admin Panel
+3. Product Management
+4. Order Management
+5. Website Settings
+6. Tracking / Analytics
+7. CSV Product Import
+8. Pixel / UPI / Google Analytics configurable settings
+
+--------------------------------------------------
+CUSTOMER-FACING WEBSITE
+--------------------------------------------------
+
+Create these public pages:
+1. Home Page
+2. Category Page
+3. Product Listing Page
+4. Product Detail Page
+5. Cart Page
+6. Checkout Page
+7. Order Tracking Page
+8. Login / Register Page
+9. Wishlist Page
+10. Search Results Page
+11. About Us Page
+12. Contact Us Page
+13. Privacy Policy Page
+14. Terms & Conditions Page
+15. Shipping Policy Page
+16. Return & Refund Policy Page
+
+Frontend Design Direction:
+- Indian ecommerce style
+- Discount-shopping marketplace feel
+- Clean white layout with red, green, and yellow accents
+- Strong offer banners
+- Sticky header
+- Mobile-friendly design
+- Trust-building UI
+- Cart-focused layout
+- Fast loading and responsive
+
+Header Features:
+- Announcement bar
+- Logo
+- Search bar
+- Account icon
+- Wishlist icon
+- Cart badge
+- Navigation menu
+- Mobile drawer menu
+
+Home Page Sections:
+- Hero banner slider
+- Shop by category
+- Trending deals
+- Flash sale with countdown
+- Best sellers
+- Featured products
+- Offer banners
+- Testimonials
+- Trust badges
+- Newsletter signup
+- Footer
+
+Product Card UI:
+- Product image
+- Product name
+- Current price
+- Old price
+- Discount percent
+- Add to cart button
+- Wishlist toggle
+- Rating display
+- Quick view button optional
+
+Product Detail Page:
+- Product gallery
+- Product title
+- SKU
+- Rating
+- Price + compare price + discount
+- Variant selector
+- Quantity selector
+- Add to cart
+- Buy now
+- Delivery info
+- COD/UPI availability info
+- Product description
+- Specifications
+- Related products
+
+Cart & Checkout:
+- Cart items
+- Quantity controls
+- Remove item
+- Coupon field
+- Order summary
+- Address form
+- Payment options UI
+- Order placement flow
+- Confirmation screen
+
+Payment Method UI:
+- UPI
+- Cash on Delivery
+- Card
+- Net Banking
+
+Important:
+The UPI ID shown on checkout must come dynamically from admin settings.
+
+--------------------------------------------------
+ADMIN PANEL
+--------------------------------------------------
+
+Create a separate admin panel route, for example:
+/admin
+
+Admin panel must include authentication:
+- Admin login page
+- Protected admin routes
+- Session or token-based authentication
+- Logout feature
+
+Admin Dashboard Sections:
+1. Dashboard Overview
+2. Product Management
+3. Category Management
+4. Orders Management
+5. Customers Management
+6. Website Settings
+7. Analytics
+8. CSV Import
+9. Banner Management
+10. Coupon Management optional
+
+--------------------------------------------------
+1. DASHBOARD OVERVIEW
+--------------------------------------------------
+
+Dashboard cards should show:
+- Total products
+- Total orders
+- Total revenue
+- Total customers
+- Pending orders
+- Delivered orders
+- Cancelled orders
+- Out of stock products
+
+Charts / insights:
+- Sales overview
+- Orders by day/week/month
+- Top selling products
+- Top categories
+- Recent orders list
+
+--------------------------------------------------
+2. PRODUCT MANAGEMENT
+--------------------------------------------------
+
+Admin must be able to:
+- Add new product
+- Edit product
+- Delete/remove product
+- Enable/disable product
+- Mark product as featured
+- Mark product as best seller
+- Set stock quantity
+- Set SKU
+- Add product images
+- Set category/subcategory
+- Add description
+- Add specifications
+- Set sale price
+- Set original price
+- Set discount
+- Set rating
+- Set tags
+- Set variants like size/color if needed
+
+Product list table in admin should include:
+- Image
+- Product name
+- SKU
+- Category
+- Price
+- Sale price
+- Stock
+- Status
+- Featured
+- Best seller
+- Actions: Edit / Delete
+
+Also add:
+- Search products
+- Filter by category
+- Filter by stock
+- Filter by active/inactive
+- Bulk delete optional
+
+--------------------------------------------------
+3. CSV PRODUCT IMPORT
+--------------------------------------------------
+
+Admin panel must support CSV upload to add products in bulk.
+
+Required features:
+- Upload CSV file
+- Parse CSV
+- Validate fields
+- Preview before import
+- Import products into database
+- Show success/error rows
+- Skip invalid rows
+- Download sample CSV template
+
+CSV fields example:
+- product_name
+- sku
+- category
+- price
+- sale_price
+- stock
+- image_url
+- description
+- tags
+- featured
+- bestseller
+- rating
+
+Also provide:
+- Sample CSV format
+- Import status summary
+- Duplicate SKU handling
+
+--------------------------------------------------
+4. ORDER MANAGEMENT
+--------------------------------------------------
+
+Admin should be able to:
+- View all orders
+- View order details
+- Search order by order ID
+- Filter by payment status
+- Filter by order status
+- Update order status:
+  - Pending
+  - Confirmed
+  - Packed
+  - Shipped
+  - Out for delivery
+  - Delivered
+  - Cancelled
+- View customer details
+- View shipping address
+- View ordered items
+- View payment method
+- Print invoice UI optional
+
+Order table columns:
+- Order ID
+- Customer
+- Amount
+- Payment method
+- Payment status
+- Order status
+- Date
+- Actions
+
+--------------------------------------------------
+5. WEBSITE SETTINGS
+--------------------------------------------------
+
+Create a settings page in admin where the admin can update store-wide settings.
+
+Required editable settings:
+- Store name
+- Support phone number
+- Support email
+- Store logo
+- Announcement bar text
+- Currency symbol
+- Delivery charge
+- Free shipping threshold
+
+Most important settings:
+A. Facebook/Meta Pixel ID change option
+B. Google Analytics Measurement ID change option
+C. UPI ID change option
+D. QR payment image upload option optional
+
+These settings must be stored in the database and used dynamically across the frontend.
+
+Detailed requirement:
+- Admin can enter/update Pixel ID from settings panel
+- Admin can enter/update Google Analytics ID from settings panel
+- Admin can enter/update UPI ID from settings panel
+- Frontend should automatically use latest saved values
+- No hardcoded IDs in code
+
+--------------------------------------------------
+6. PIXEL + ANALYTICS INTEGRATION
+--------------------------------------------------
+
+Implement settings-driven integrations.
+
+Meta Pixel:
+- Load Meta Pixel script dynamically using saved Pixel ID
+- Track key events:
+  - PageView
+  - ViewContent
+  - AddToCart
+  - InitiateCheckout
+  - Purchase
+
+Google Analytics:
+- Load Google Analytics dynamically using saved GA Measurement ID
+- Track page views
+- Track add to cart
+- Track purchase flow
+
+Important:
+Pixel ID and GA ID must be editable in admin panel without changing code manually.
+
+--------------------------------------------------
+7. UPI SETTINGS
+--------------------------------------------------
+
+Admin must be able to:
+- Change UPI ID from admin settings
+- Optionally set merchant name
+- Optionally upload QR image
+- Show UPI payment details dynamically on checkout page
+
+Checkout page should display:
+- UPI ID from settings
+- UPI payment instructions
+- Optional QR image if uploaded
+- Copy UPI ID button
+
+--------------------------------------------------
+8. ANALYTICS / MOST SOLD PRODUCT
+--------------------------------------------------
+
+Create an analytics page in admin that shows:
+- Most sold products
+- Product-wise quantity sold
+- Revenue by product
+- Orders by date range
+- Best selling category
+- Low stock products
+- Recent sales
+
+Most sold product section must include:
+- Product image
+- Product name
+- Units sold
+- Revenue generated
+- Remaining stock
+
+Provide filters:
+- Today
+- Last 7 days
+- Last 30 days
+- This month
+- Custom date range optional
+
+--------------------------------------------------
+9. BANNER MANAGEMENT
+--------------------------------------------------
+
+Admin should be able to:
+- Add homepage banners
+- Edit banner title/subtitle/button text
+- Upload banner image
+- Set banner active/inactive
+- Reorder banners optional
+
+--------------------------------------------------
+10. CATEGORY MANAGEMENT
+--------------------------------------------------
+
+Admin should be able to:
+- Add category
+- Edit category
+- Delete category
+- Upload category image
+- Set category active/inactive
+
+--------------------------------------------------
+DATABASE DESIGN
+--------------------------------------------------
+
+Create tables/models for:
+- admins
+- products
+- categories
+- orders
+- order_items
+- customers
+- settings
+- banners
+- wishlist optional
+- cart optional
+- coupons optional
+
+Suggested important fields:
+
+products:
+- id
+- name
+- slug
+- sku
+- category_id
+- description
+- specifications
+- price
+- sale_price
+- stock
+- image
+- images
+- featured
+- bestseller
+- rating
+- tags
+- is_active
+- created_at
+- updated_at
+
+orders:
+- id
+- order_number
+- customer_name
+- customer_email
+- customer_phone
+- address
+- city
+- state
+- pincode
+- payment_method
+- payment_status
+- order_status
+- subtotal
+- shipping_charge
+- total_amount
+- created_at
+
+order_items:
+- id
+- order_id
+- product_id
+- product_name
+- price
+- quantity
+- total
+
+settings:
+- id
+- store_name
+- support_phone
+- support_email
+- pixel_id
+- google_analytics_id
+- upi_id
+- upi_merchant_name
+- upi_qr_image
+- announcement_text
+- currency_symbol
+- shipping_charge
+- free_shipping_threshold
+- logo
+
+--------------------------------------------------
+FUNCTIONAL REQUIREMENTS
+--------------------------------------------------
+
+Frontend:
+- Browse products
+- Filter products
+- Search products
+- Add to cart
+- Wishlist
+- Checkout
+- Place order
+- View order confirmation
+- Track order
+
+Admin:
+- Login securely
+- Manage products
+- Manage categories
+- Manage banners
+- Manage orders
+- Update settings
+- Upload CSV
+- View analytics
+- View most sold products
+- Remove and add products anytime
+
+--------------------------------------------------
+CSV IMPORT DETAILS
+--------------------------------------------------
+
+Implement backend CSV upload route and admin UI:
+- Upload CSV file
+- Parse CSV on server
+- Validate column names
+- Create products from CSV
+- Show rows imported successfully
+- Show rows failed
+- Show duplicate SKU conflicts
+- Allow image URLs from CSV
+- Create categories automatically if missing optional
+
+Also provide a downloadable sample CSV file from admin panel.
+
+--------------------------------------------------
+REACT STRUCTURE
+--------------------------------------------------
+
+Use a clean folder structure like:
+
+src/
+  components/
+  pages/
+  layouts/
+  routes/
+  context/
+  hooks/
+  utils/
+  api/
+  admin/
+    components/
+    pages/
+    layouts/
+  services/
+
+Suggested pages:
+- HomePage
+- ProductListPage
+- ProductDetailPage
+- CartPage
+- CheckoutPage
+- WishlistPage
+- SearchPage
+- LoginPage
+- RegisterPage
+- TrackOrderPage
+- AboutPage
+- ContactPage
+- PolicyPages
+- AdminLoginPage
+- AdminDashboardPage
+- AdminProductsPage
+- AdminAddProductPage
+- AdminEditProductPage
+- AdminOrdersPage
+- AdminAnalyticsPage
+- AdminSettingsPage
+- AdminCsvImportPage
+- AdminCategoriesPage
+- AdminBannersPage
+
+--------------------------------------------------
+UI/UX REQUIREMENTS
+--------------------------------------------------
+
+Public site:
+- Premium but budget-friendly ecommerce feel
+- Strong discount styling
+- Mobile-first responsive
+- Toast notifications
+- Loading skeletons
+- Empty states
+- Search suggestions optional
+
+Admin panel:
+- Clean modern sidebar layout
+- Dashboard cards
+- Tables with actions
+- Forms with validation
+- Modal confirmations for delete
+- Mobile-friendly admin layout if possible
+
+--------------------------------------------------
+EXTRA IMPORTANT
+--------------------------------------------------
+
+- Seed the database with sample categories and products
+- Add sample orders for analytics demo
+- Make sure products can be added manually and by CSV
+- Make sure admin can remove products from panel
+- Make sure Pixel ID, UPI ID, and Google Analytics ID can be changed from admin
+- Make sure analytics page shows which product is most sold
+- Make sure frontend uses dynamic settings from database
+- Make everything runnable in Replit with clear setup instructions
+
+--------------------------------------------------
+DELIVERABLE
+--------------------------------------------------
+
+Generate the complete project with:
+- React frontend
+- Node/Express backend
+- Database integration
+- Admin panel
+- Product CRUD
+- CSV import
+- Settings management
+- Pixel/GA/UPI dynamic config
+- Analytics dashboard
+- Most sold product report
+- Clean UI
+- Replit-ready structure
+
+Also include:
+- sample admin login credentials
+- sample CSV file
+- seed data
+- run instructions
