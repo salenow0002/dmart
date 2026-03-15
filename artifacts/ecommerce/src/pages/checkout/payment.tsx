@@ -56,6 +56,8 @@ export default function PaymentPage() {
 
   const [method, setMethod] = useState<CreateOrderRequestPaymentMethod>("phonepe" as CreateOrderRequestPaymentMethod);
   const [summaryOpen, setSummaryOpen] = useState(false);
+  const [placedOrderId, setPlacedOrderId] = useState<number | null>(null);
+  const [appOpened, setAppOpened] = useState(false);
 
   useEffect(() => { loadSettings(); }, []);
 
@@ -74,18 +76,66 @@ export default function PaymentPage() {
         onSuccess: (order) => {
           trackEvent("Purchase", { value: total, currency: "INR", order_id: order.id });
           const txnId = `DMR${order.id}${Date.now().toString().slice(-4)}`;
-          let deepLink = "";
-          if (method === "phonepe") {
-            deepLink = buildPhonePeIntent(UPI_ADDRESS, total, txnId);
-          } else {
-            deepLink = buildPaytmIntent(UPI_ADDRESS, total, txnId);
-          }
+          const deepLink = method === "phonepe"
+            ? buildPhonePeIntent(UPI_ADDRESS, total, txnId)
+            : buildPaytmIntent(UPI_ADDRESS, total, txnId);
+          setPlacedOrderId(order.id);
+          setAppOpened(true);
           window.location.href = deepLink;
-          setTimeout(() => setLocation(`/orders/${order.id}`), 2500);
         }
       }
     );
   };
+
+  const goToOrder = () => {
+    if (placedOrderId) {
+      window.history.replaceState(null, "", `/orders/${placedOrderId}`);
+      window.location.replace(`/orders/${placedOrderId}`);
+    }
+  };
+
+  if (appOpened && placedOrderId) {
+    return (
+      <div className="min-h-screen bg-gray-50 flex flex-col items-center justify-center px-6 text-center">
+        <div className="bg-white rounded-3xl border border-gray-200 shadow-lg p-8 w-full max-w-sm">
+          <div className="text-6xl mb-4">
+            {method === "phonepe" ? "📱" : "💳"}
+          </div>
+          <h2 className="text-xl font-bold text-gray-800 mb-1">
+            {method === "phonepe" ? "PhonePe" : "Paytm"} opened!
+          </h2>
+          <p className="text-sm text-gray-500 mb-1">Complete payment of</p>
+          <p className="text-2xl font-black text-[#006B3F] mb-4">{formatCurrency(total)}</p>
+
+          <div className="bg-amber-50 border border-amber-200 rounded-xl px-4 py-3 mb-5 text-left">
+            <p className="text-xs font-bold text-amber-800 mb-1">⏳ After paying in the app:</p>
+            <p className="text-xs text-amber-700">Come back here and tap the button below to view your order</p>
+          </div>
+
+          <button
+            onClick={goToOrder}
+            className="w-full py-3.5 bg-[#006B3F] hover:bg-green-800 text-white font-bold rounded-2xl text-sm flex items-center justify-center gap-2 mb-3"
+          >
+            <CheckCircle2 className="w-5 h-5" /> I've Paid — View My Order
+          </button>
+
+          <button
+            onClick={() => {
+              const retryLink = method === "phonepe"
+                ? buildPhonePeIntent(UPI_ADDRESS, total, `DMR${placedOrderId}r`)
+                : buildPaytmIntent(UPI_ADDRESS, total, `DMR${placedOrderId}r`);
+              window.location.href = retryLink;
+            }}
+            className="w-full py-2.5 border border-gray-200 text-gray-600 font-medium rounded-2xl text-xs hover:bg-gray-50"
+          >
+            App didn't open? Try again
+          </button>
+
+          <p className="text-[10px] text-gray-400 mt-3">Order #{placedOrderId} • Will be confirmed after payment</p>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="min-h-screen bg-gray-50 flex flex-col">
