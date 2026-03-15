@@ -24,7 +24,7 @@ export function Footer() {
       </div>
 
       <div className="bg-[#004D2C] text-white py-8">
-        <div className="max-w-7xl mx-auto px-4 grid grid-cols-2 md:grid-cols-4 gap-8 text-sm">
+        <div className="max-w-7xl mx-auto px-4 grid grid-cols-2 md:grid-cols-3 gap-8 text-sm">
           <div>
             <div className="font-bold text-lg mb-3 text-[#F7941D]">DMart Sale</div>
             <p className="text-green-200/70 text-xs leading-relaxed mb-3">India's finest dry fruits, spices & groceries at wholesale prices. Quality assured.</p>
@@ -33,16 +33,6 @@ export function Footer() {
                 <span key={p} className="text-[10px] bg-green-900/50 px-2 py-0.5 rounded text-green-200/70">{p}</span>
               ))}
             </div>
-          </div>
-          <div>
-            <div className="font-bold mb-3">Shop</div>
-            <ul className="space-y-2 text-green-200/70 text-xs">
-              <li><Link href="/products" className="hover:text-white">All Products</Link></li>
-              <li><Link href="/products?category=1" className="hover:text-white">Dry Fruits Combo</Link></li>
-              <li><Link href="/products?category=2" className="hover:text-white">Almonds & Cashews</Link></li>
-              <li><Link href="/products?category=3" className="hover:text-white">Nuts & Seeds</Link></li>
-              <li><Link href="/products?category=4" className="hover:text-white">Spices</Link></li>
-            </ul>
           </div>
           <div>
             <div className="font-bold mb-3">Help</div>
