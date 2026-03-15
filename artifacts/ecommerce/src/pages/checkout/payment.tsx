@@ -241,7 +241,7 @@ export default function PaymentPage() {
             0%   { transform: translateX(0); }
             100% { transform: translateX(-50%); }
           }
-          .marquee-pay { animation: marquee-pay 14s linear infinite; }
+          .marquee-pay { animation: marquee-pay 20s linear infinite; }
           .marquee-pay:hover { animation-play-state: paused; }
         `}</style>
         <div className="bg-white rounded-lg border border-gray-200 px-3 py-2.5 mt-1">
@@ -249,23 +249,85 @@ export default function PaymentPage() {
             🔒 Secured Payments Accepted
           </p>
           <div className="overflow-hidden w-full">
-            <div className="marquee-pay flex gap-3 w-max">
-              {/* Render twice so it loops seamlessly */}
-              {[...Array(2)].flatMap(() => [
-                { name: "PhonePe",    emoji: "📱", color: "#5f259f", bg: "#f3eaff", border: "#d9b8ff" },
-                { name: "Google Pay", emoji: "🅖",  color: "#1a73e8", bg: "#e8f0fe", border: "#aecbfa" },
-                { name: "Paytm",      emoji: "💳", color: "#00b9f1", bg: "#e0f7fd", border: "#90e0f7" },
-                { name: "UPI",        emoji: "⚡", color: "#e87722", bg: "#fff3e0", border: "#ffcc80" },
-                { name: "RuPay",      emoji: "🇮🇳", color: "#138808", bg: "#e6f4ea", border: "#a8d5a2" },
-                { name: "Visa",       emoji: "💠", color: "#1a1f71", bg: "#eef0fb", border: "#b0b8f0" },
+            <div className="marquee-pay flex gap-2.5 w-max">
+              {[...Array(2)].flatMap((_, ri) => [
+                {
+                  name: "PhonePe", bg: "#f3eaff", border: "#d9b8ff",
+                  logo: (
+                    <svg viewBox="0 0 80 36" width="64" height="28">
+                      <rect x="0" y="2" width="28" height="28" rx="7" fill="#5f259f"/>
+                      <text x="3" y="21" fontFamily="Arial Black,sans-serif" fontSize="17" fontWeight="900" fill="white">P</text>
+                      <text x="31" y="14" fontFamily="Arial,sans-serif" fontSize="7" fontWeight="900" fill="#5f259f">Phone</text>
+                      <text x="31" y="24" fontFamily="Arial,sans-serif" fontSize="7" fontWeight="900" fill="#5f259f">Pe</text>
+                    </svg>
+                  )
+                },
+                {
+                  name: "Google Pay", bg: "#e8f0fe", border: "#aecbfa",
+                  logo: (
+                    <svg viewBox="0 0 90 36" width="70" height="28">
+                      <text x="0" y="23" fontFamily="Arial,sans-serif" fontSize="11" fontWeight="700" fill="#4285F4">G</text>
+                      <text x="9" y="23" fontFamily="Arial,sans-serif" fontSize="11" fontWeight="700" fill="#EA4335">o</text>
+                      <text x="18" y="23" fontFamily="Arial,sans-serif" fontSize="11" fontWeight="700" fill="#FBBC05">o</text>
+                      <text x="27" y="23" fontFamily="Arial,sans-serif" fontSize="11" fontWeight="700" fill="#4285F4">g</text>
+                      <text x="35" y="23" fontFamily="Arial,sans-serif" fontSize="11" fontWeight="700" fill="#34A853">l</text>
+                      <text x="40" y="23" fontFamily="Arial,sans-serif" fontSize="11" fontWeight="700" fill="#EA4335">e</text>
+                      <text x="50" y="23" fontFamily="Arial,sans-serif" fontSize="11" fontWeight="700" fill="#5f6368">Pay</text>
+                    </svg>
+                  )
+                },
+                {
+                  name: "Paytm", bg: "#e0f7fd", border: "#90e0f7",
+                  logo: (
+                    <svg viewBox="0 0 80 36" width="64" height="28">
+                      <rect x="0" y="4" width="80" height="26" rx="5" fill="#00b9f1"/>
+                      <text x="6" y="22" fontFamily="Arial Black,sans-serif" fontSize="13" fontWeight="900" fill="white" letterSpacing="0.5">paytm</text>
+                    </svg>
+                  )
+                },
+                {
+                  name: "UPI", bg: "#fff3e0", border: "#ffcc80",
+                  logo: (
+                    <svg viewBox="0 0 70 36" width="58" height="28">
+                      <rect x="0" y="3" width="70" height="28" rx="5" fill="white" stroke="#e87722" strokeWidth="1.5"/>
+                      <text x="4" y="14" fontFamily="Arial Black,sans-serif" fontSize="8" fontWeight="900" fill="#e87722">Bharat</text>
+                      <text x="4" y="25" fontFamily="Arial Black,sans-serif" fontSize="9" fontWeight="900" fill="#138808">UPI</text>
+                      <rect x="42" y="7" width="4" height="18" rx="2" fill="#e87722"/>
+                      <polygon points="46,12 54,16 46,20" fill="#138808"/>
+                    </svg>
+                  )
+                },
+                {
+                  name: "RuPay", bg: "#e6f4ea", border: "#a8d5a2",
+                  logo: (
+                    <svg viewBox="0 0 80 36" width="64" height="28">
+                      <rect x="0" y="3" width="80" height="28" rx="5" fill="white" stroke="#138808" strokeWidth="1.5"/>
+                      <text x="5" y="16" fontFamily="Arial Black,sans-serif" fontSize="8" fontWeight="900" fill="#138808">Ru</text>
+                      <text x="5" y="27" fontFamily="Arial Black,sans-serif" fontSize="8" fontWeight="900" fill="#e87722">Pay</text>
+                      <rect x="30" y="5" width="48" height="24" rx="3" fill="#138808"/>
+                      <text x="34" y="21" fontFamily="Arial Black,sans-serif" fontSize="9" fontWeight="900" fill="white" letterSpacing="0.3">RuPay</text>
+                    </svg>
+                  )
+                },
+                {
+                  name: "Visa", bg: "#eef0fb", border: "#b0b8f0",
+                  logo: (
+                    <svg viewBox="0 0 70 36" width="58" height="28">
+                      <rect x="0" y="3" width="70" height="28" rx="5" fill="#1a1f71"/>
+                      <text x="8" y="25" fontFamily="Arial Black,sans-serif" fontSize="18" fontWeight="900" fill="white" letterSpacing="1" fontStyle="italic">VISA</text>
+                    </svg>
+                  )
+                },
               ]).map((p, i) => (
                 <div
-                  key={i}
-                  className="flex flex-col items-center justify-center gap-1 rounded-xl border shrink-0"
-                  style={{ width: 70, height: 56, background: p.bg, borderColor: p.border }}
+                  key={`${ri}-${i}`}
+                  className="flex flex-col items-center justify-center gap-1 rounded-xl border shrink-0 px-2"
+                  style={{ width: 90, height: 60, background: p.bg, borderColor: p.border }}
                 >
-                  <span className="text-lg leading-none">{p.emoji}</span>
-                  <span className="text-[9px] font-bold leading-none text-center" style={{ color: p.color }}>{p.name}</span>
+                  <div className="flex items-center justify-center w-full h-9">
+                    {p.logo}
+                  </div>
+                  <span className="text-[8px] font-semibold text-gray-500 leading-none">{p.name}</span>
                 </div>
               ))}
             </div>
