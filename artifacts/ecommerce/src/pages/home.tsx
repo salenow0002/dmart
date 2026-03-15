@@ -3,7 +3,7 @@ import { CartDrawer } from "@/components/layout/cart-drawer";
 import { BottomNav } from "@/components/layout/bottom-nav";
 import { Footer } from "@/components/layout/footer";
 import { useListProducts, useListCategories } from "@workspace/api-client-react";
-import { getAuthHeaders, formatCurrency } from "@/lib/utils";
+import { getAuthHeaders, formatCurrency, vibrate } from "@/lib/utils";
 import { useAppAddToCart } from "@/hooks/use-ecommerce";
 import { useUIStore } from "@/store/use-ui-store";
 import { Link } from "wouter";
@@ -202,7 +202,7 @@ export default function Home() {
                           <span className="text-sm font-bold text-gray-900">{formatCurrency(product.price)}</span>
                           {product.originalPrice && <span className="text-[10px] text-gray-400 line-through">{formatCurrency(product.originalPrice)}</span>}
                         </div>
-                        <button onClick={() => addToCart.mutate({ data: { productId: product.id, quantity: 1 } })}
+                        <button onClick={() => { vibrate(50); addToCart.mutate({ data: { productId: product.id, quantity: 1 } }); }}
                           className="mt-2 w-full py-1.5 bg-[#F7941D] hover:bg-yellow-400 text-gray-900 text-[10px] font-bold rounded flex items-center justify-center gap-1">
                           <ShoppingCart className="w-3 h-3" /> ADD
                         </button>
@@ -267,7 +267,7 @@ export default function Home() {
                         <div className="mt-1 text-[10px] text-[#006B3F] font-medium flex items-center gap-0.5">
                           <Truck className="w-3 h-3" /> Free Delivery
                         </div>
-                        <button onClick={() => addToCart.mutate({ data: { productId: product.id, quantity: 1 } })}
+                        <button onClick={() => { vibrate(50); addToCart.mutate({ data: { productId: product.id, quantity: 1 } }); }}
                           className="mt-3 w-full py-2 bg-[#006B3F] hover:bg-green-800 text-white text-xs font-bold rounded flex items-center justify-center gap-1.5 transition-colors">
                           <ShoppingCart className="w-3.5 h-3.5" /> ADD TO CART
                         </button>

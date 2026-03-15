@@ -2,7 +2,7 @@ import { Navbar } from "@/components/layout/navbar";
 import { CartDrawer } from "@/components/layout/cart-drawer";
 import { Footer } from "@/components/layout/footer";
 import { useListProducts, useListCategories } from "@workspace/api-client-react";
-import { getAuthHeaders, formatCurrency } from "@/lib/utils";
+import { getAuthHeaders, formatCurrency, vibrate } from "@/lib/utils";
 import { useAppAddToCart } from "@/hooks/use-ecommerce";
 import { useUIStore } from "@/store/use-ui-store";
 import { Link, useParams } from "wouter";
@@ -114,7 +114,7 @@ export default function CategoryPage() {
                             <div className="mt-1 text-[10px] text-[#006B3F] font-medium flex items-center gap-0.5">
                               <Truck className="w-3 h-3" /> Free Delivery
                             </div>
-                            <button onClick={() => addToCart.mutate({ data: { productId: product.id, quantity: 1 } })}
+                            <button onClick={() => { vibrate(50); addToCart.mutate({ data: { productId: product.id, quantity: 1 } }); }}
                               className="mt-3 w-full py-2 bg-[#006B3F] hover:bg-green-800 text-white text-xs font-bold rounded flex items-center justify-center gap-1.5">
                               <ShoppingCart className="w-3.5 h-3.5" /> ADD TO CART
                             </button>

@@ -1,6 +1,6 @@
 import { useParams } from "wouter";
 import { useGetProduct, useListProducts } from "@workspace/api-client-react";
-import { getAuthHeaders, formatCurrency } from "@/lib/utils";
+import { getAuthHeaders, formatCurrency, vibrate } from "@/lib/utils";
 import { useAppAddToCart } from "@/hooks/use-ecommerce";
 import { Navbar } from "@/components/layout/navbar";
 import { CartDrawer } from "@/components/layout/cart-drawer";
@@ -248,6 +248,7 @@ export default function ProductDetails() {
 
   const handleAddToCart = () => {
     if (!product) return;
+    vibrate(50);
     addToCart.mutate({ data: { productId: product.id, quantity } }, {
       onSuccess: () => openCart()
     });
@@ -255,6 +256,7 @@ export default function ProductDetails() {
 
   const handleBuyNow = () => {
     if (!product) return;
+    vibrate([40, 30, 60]);
     addToCart.mutate({ data: { productId: product.id, quantity } }, {
       onSuccess: () => setLocation("/checkout/address")
     });

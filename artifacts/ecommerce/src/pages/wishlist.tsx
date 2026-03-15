@@ -2,7 +2,7 @@ import { Navbar } from "@/components/layout/navbar";
 import { CartDrawer } from "@/components/layout/cart-drawer";
 import { useUIStore } from "@/store/use-ui-store";
 import { useListProducts } from "@workspace/api-client-react";
-import { getAuthHeaders, formatCurrency } from "@/lib/utils";
+import { getAuthHeaders, formatCurrency, vibrate } from "@/lib/utils";
 import { useAppAddToCart } from "@/hooks/use-ecommerce";
 import { Heart, ShoppingCart, Star, Trash2 } from "lucide-react";
 import { Link } from "wouter";
@@ -87,7 +87,7 @@ export default function WishlistPage() {
                     </div>
 
                     <button
-                      onClick={() => addToCart.mutate({ data: { productId: product.id, quantity: 1 } })}
+                      onClick={() => { vibrate(50); addToCart.mutate({ data: { productId: product.id, quantity: 1 } }); }}
                       className="mt-auto w-full py-2 bg-[#F7941D] hover:bg-[#e8870f] text-white text-xs font-bold rounded flex items-center justify-center gap-1.5 transition-colors"
                     >
                       <ShoppingCart className="w-3.5 h-3.5" /> ADD TO CART

@@ -22,6 +22,12 @@ export function getAuthHeaders() {
   };
 }
 
+export function vibrate(pattern: number | number[] = 40) {
+  if (typeof navigator !== "undefined" && navigator.vibrate) {
+    navigator.vibrate(pattern);
+  }
+}
+
 export function formatCurrency(amount: number) {
   return new Intl.NumberFormat("en-IN", {
     style: "currency",
