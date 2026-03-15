@@ -13,7 +13,7 @@ export function BottomNav() {
   const wishlistCount = wishlist.length;
 
   return (
-    <nav className="sm:hidden fixed bottom-0 left-0 right-0 z-50 bg-white border-t border-gray-200 shadow-[0_-2px_8px_rgba(0,0,0,0.08)]">
+    <nav className="sm:hidden fixed bottom-0 z-50 bg-white border-t border-gray-200 shadow-[0_-2px_8px_rgba(0,0,0,0.08)] w-full" style={{ left: 0, right: 0 }}>
       <div className="flex items-stretch h-14">
         <Link href="/" className={`flex-1 flex flex-col items-center justify-center gap-0.5 ${location === '/' ? 'text-[#006B3F]' : 'text-gray-500'}`}>
           <Home className="w-5 h-5" />

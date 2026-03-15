@@ -27,11 +27,11 @@ export default function CartPage() {
         {isLoading ? (
           <div className="bg-white rounded-lg p-8 animate-pulse"><div className="h-24 bg-gray-100 rounded" /></div>
         ) : !cart?.items?.length ? (
-          <div className="bg-white rounded-lg p-16 text-center shadow-sm">
+          <div className="bg-white rounded-lg px-6 py-12 text-center shadow-sm">
             <ShoppingBag className="w-16 h-16 text-gray-200 mx-auto mb-4" />
             <h2 className="text-lg font-bold text-gray-700 mb-2">Your cart is empty</h2>
             <p className="text-sm text-gray-500 mb-6">Add items to your cart to continue shopping</p>
-            <Link href="/" className="inline-block bg-[#006B3F] text-white font-bold px-8 py-3 rounded hover:bg-green-800">
+            <Link href="/" className="inline-block bg-[#006B3F] text-white font-bold px-6 py-3 rounded hover:bg-green-800 whitespace-nowrap">
               Continue Shopping
             </Link>
           </div>
