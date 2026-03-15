@@ -6,29 +6,32 @@ import { useAppCreateAddress, useAppDeleteAddress } from "@/hooks/use-ecommerce"
 import { getAuthHeaders } from "@/lib/utils";
 import { Link, useLocation } from "wouter";
 import { Navbar } from "@/components/layout/navbar";
-import { MapPin, Plus, Trash2, ArrowRight } from "lucide-react";
+import { MapPin, Plus, Trash2, ArrowRight, Check } from "lucide-react";
 import { useState } from "react";
 
 const addressSchema = z.object({
-  fullName: z.string().min(2, "Full name is required"),
-  phone: z.string().min(5, "Phone is required"),
-  addressLine1: z.string().min(5, "Address is required"),
+  fullName: z.string().min(2, "Required"),
+  phone: z.string().min(5, "Required"),
+  addressLine1: z.string().min(5, "Required"),
   addressLine2: z.string().optional(),
-  city: z.string().min(2, "City is required"),
-  state: z.string().min(2, "State is required"),
-  postalCode: z.string().min(3, "Zip is required"),
-  country: z.string().min(2, "Country is required"),
+  city: z.string().min(2, "Required"),
+  state: z.string().min(2, "Required"),
+  postalCode: z.string().min(3, "Required"),
+  country: z.string().min(2, "Required"),
   isDefault: z.boolean().default(false)
 });
 
 type FormValues = z.infer<typeof addressSchema>;
+
+const inputCls = "w-full px-2.5 py-1.5 rounded border border-gray-300 focus:ring-1 focus:ring-[#006B3F] focus:border-[#006B3F] outline-none text-sm bg-white";
+const labelCls = "text-[11px] font-semibold text-gray-600 mb-0.5 block";
 
 export default function AddressPage() {
   const [, setLocation] = useLocation();
   const { data, isLoading } = useListAddresses({ request: { headers: getAuthHeaders() } });
   const createAddress = useAppCreateAddress();
   const deleteAddress = useAppDeleteAddress();
-  
+
   const [showForm, setShowForm] = useState(false);
   const [selectedId, setSelectedId] = useState<number | null>(null);
 
@@ -42,146 +45,183 @@ export default function AddressPage() {
       onSuccess: (newAddr) => {
         setShowForm(false);
         setSelectedId(newAddr.id);
-        form.reset();
+        form.reset({ isDefault: false, country: "India" });
       }
     });
   };
 
   const handleContinue = () => {
     if (selectedId) {
-      // Pass selected address ID to payment via sessionStorage or simple state
-      sessionStorage.setItem('checkout_address_id', selectedId.toString());
+      sessionStorage.setItem("checkout_address_id", selectedId.toString());
       setLocation("/checkout/payment");
     }
   };
 
   const addresses = data?.addresses || [];
+  const formVisible = !addresses.length || showForm;
 
   return (
-    <div className="min-h-screen bg-muted/20">
+    <div className="min-h-screen bg-gray-50 flex flex-col">
       <Navbar />
-      
-      <main className="max-w-3xl mx-auto px-4 py-12">
-        <div className="flex items-center gap-4 mb-8 text-sm font-medium text-muted-foreground">
-          <span className="text-primary">1. Address</span>
-          <div className="w-12 h-px bg-border"></div>
-          <span>2. Payment</span>
+
+      <main className="flex-1 max-w-lg mx-auto w-full px-3 pt-3 pb-20">
+        {/* Step bar */}
+        <div className="flex items-center gap-2 mb-3 text-xs font-medium">
+          <span className="flex items-center gap-1 text-[#006B3F] font-bold">
+            <span className="w-5 h-5 rounded-full bg-[#006B3F] text-white flex items-center justify-center text-[10px]">1</span>
+            Address
+          </span>
+          <div className="flex-1 h-px bg-gray-300" />
+          <span className="flex items-center gap-1 text-gray-400">
+            <span className="w-5 h-5 rounded-full border border-gray-300 text-gray-400 flex items-center justify-center text-[10px]">2</span>
+            Payment
+          </span>
         </div>
 
-        <div className="bg-card rounded-2xl shadow-sm border border-border p-6 sm:p-8">
-          <h1 className="text-3xl font-display font-bold mb-8 text-foreground">Shipping Address</h1>
-
-          {isLoading ? (
-            <div className="h-40 bg-muted rounded-xl animate-pulse" />
-          ) : (
-            <div className="space-y-6">
-              {addresses.length > 0 && !showForm && (
-                <div className="grid gap-4">
-                  {addresses.map(addr => (
-                    <div 
-                      key={addr.id} 
-                      onClick={() => setSelectedId(addr.id)}
-                      className={`relative p-5 rounded-xl border-2 cursor-pointer transition-all duration-200 flex items-start gap-4 ${selectedId === addr.id ? 'border-primary bg-primary/5' : 'border-border hover:border-primary/50 bg-background'}`}
-                    >
-                      <div className={`mt-1 w-5 h-5 rounded-full border-2 flex items-center justify-center shrink-0 ${selectedId === addr.id ? 'border-primary' : 'border-muted-foreground'}`}>
-                        {selectedId === addr.id && <div className="w-2.5 h-2.5 bg-primary rounded-full" />}
-                      </div>
-                      <div className="flex-1">
-                        <div className="flex items-center gap-3 mb-1">
-                          <h3 className="font-semibold text-foreground">{addr.fullName}</h3>
-                          {addr.isDefault && <span className="px-2 py-0.5 bg-accent/10 text-accent text-[10px] uppercase font-bold rounded">Default</span>}
-                        </div>
-                        <p className="text-muted-foreground text-sm leading-relaxed">
-                          {addr.addressLine1} {addr.addressLine2}<br/>
-                          {addr.city}, {addr.state} {addr.postalCode}<br/>
-                          {addr.country} • {addr.phone}
-                        </p>
-                      </div>
-                      <button 
-                        onClick={(e) => { e.stopPropagation(); deleteAddress.mutate({ id: addr.id }); }}
-                        className="p-2 text-muted-foreground hover:text-destructive hover:bg-destructive/10 rounded-lg transition-colors"
-                      >
-                        <Trash2 className="w-4 h-4" />
-                      </button>
-                    </div>
-                  ))}
+        {/* Saved addresses list */}
+        {!isLoading && addresses.length > 0 && !showForm && (
+          <div className="space-y-2 mb-2">
+            {addresses.map(addr => (
+              <div
+                key={addr.id}
+                onClick={() => setSelectedId(addr.id)}
+                className={`relative flex items-start gap-2.5 p-3 rounded-lg border-2 cursor-pointer transition-all ${selectedId === addr.id ? "border-[#006B3F] bg-green-50" : "border-gray-200 bg-white"}`}
+              >
+                <div className={`mt-0.5 w-4 h-4 rounded-full border-2 flex items-center justify-center shrink-0 ${selectedId === addr.id ? "border-[#006B3F] bg-[#006B3F]" : "border-gray-400"}`}>
+                  {selectedId === addr.id && <Check className="w-2.5 h-2.5 text-white" />}
                 </div>
-              )}
-
-              {(!addresses.length || showForm) && (
-                <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4 bg-muted/30 p-6 rounded-xl border border-border/50">
-                  <div className="grid sm:grid-cols-2 gap-4">
-                    <div>
-                      <label className="text-sm font-medium mb-1.5 block">Full Name</label>
-                      <input {...form.register("fullName")} className="w-full px-4 py-2.5 rounded-lg border border-border focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none" />
-                      {form.formState.errors.fullName && <p className="text-red-500 text-xs mt-1">{form.formState.errors.fullName.message}</p>}
-                    </div>
-                    <div>
-                      <label className="text-sm font-medium mb-1.5 block">Phone Number</label>
-                      <input {...form.register("phone")} className="w-full px-4 py-2.5 rounded-lg border border-border focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none" />
-                    </div>
-                  </div>
-                  <div>
-                    <label className="text-sm font-medium mb-1.5 block">Address Line 1</label>
-                    <input {...form.register("addressLine1")} className="w-full px-4 py-2.5 rounded-lg border border-border focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none" />
-                  </div>
-                  <div>
-                    <label className="text-sm font-medium mb-1.5 block">Address Line 2 (Optional)</label>
-                    <input {...form.register("addressLine2")} className="w-full px-4 py-2.5 rounded-lg border border-border focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none" />
-                  </div>
-                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-                    <div className="col-span-2 sm:col-span-1">
-                      <label className="text-sm font-medium mb-1.5 block">City</label>
-                      <input {...form.register("city")} className="w-full px-4 py-2.5 rounded-lg border border-border focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none" />
-                    </div>
-                    <div className="col-span-2 sm:col-span-1">
-                      <label className="text-sm font-medium mb-1.5 block">State</label>
-                      <input {...form.register("state")} className="w-full px-4 py-2.5 rounded-lg border border-border focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none" />
-                    </div>
-                    <div className="col-span-2 sm:col-span-1">
-                      <label className="text-sm font-medium mb-1.5 block">Zip Code</label>
-                      <input {...form.register("postalCode")} className="w-full px-4 py-2.5 rounded-lg border border-border focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none" />
-                    </div>
-                    <div className="col-span-2 sm:col-span-1">
-                      <label className="text-sm font-medium mb-1.5 block">Country</label>
-                      <input {...form.register("country")} className="w-full px-4 py-2.5 rounded-lg border border-border focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none" />
-                    </div>
-                  </div>
-                  <div className="flex gap-3 pt-4">
-                    <button type="submit" disabled={createAddress.isPending} className="px-6 py-2.5 bg-foreground text-background font-medium rounded-lg hover:bg-foreground/90 transition-colors">
-                      {createAddress.isPending ? "Saving..." : "Save Address"}
-                    </button>
-                    {addresses.length > 0 && (
-                      <button type="button" onClick={() => setShowForm(false)} className="px-6 py-2.5 bg-muted text-foreground font-medium rounded-lg hover:bg-muted/80 transition-colors">
-                        Cancel
-                      </button>
-                    )}
-                  </div>
-                </form>
-              )}
-
-              {addresses.length > 0 && !showForm && (
-                <button 
-                  onClick={() => setShowForm(true)}
-                  className="w-full py-4 border-2 border-dashed border-border rounded-xl text-muted-foreground font-medium hover:text-foreground hover:border-foreground/30 hover:bg-muted/50 transition-all flex items-center justify-center gap-2"
+                <div className="flex-1 min-w-0">
+                  <p className="text-sm font-semibold text-gray-800">{addr.fullName} <span className="font-normal text-gray-500">• {addr.phone}</span></p>
+                  <p className="text-xs text-gray-500 mt-0.5 leading-relaxed truncate">
+                    {addr.addressLine1}{addr.addressLine2 ? `, ${addr.addressLine2}` : ""}, {addr.city}, {addr.state} {addr.postalCode}
+                  </p>
+                </div>
+                <button
+                  onClick={(e) => { e.stopPropagation(); deleteAddress.mutate({ id: addr.id }); }}
+                  className="p-1 text-gray-300 hover:text-red-500 transition-colors shrink-0"
                 >
-                  <Plus className="w-4 h-4" /> Add New Address
-                </button>
-              )}
-
-              <div className="pt-8 mt-8 border-t border-border flex justify-end">
-                <button 
-                  onClick={handleContinue}
-                  disabled={!selectedId}
-                  className="px-8 py-3.5 bg-primary text-primary-foreground font-bold rounded-xl shadow-lg shadow-primary/20 hover:bg-primary/90 disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2 transition-all hover:-translate-y-0.5"
-                >
-                  Continue to Payment <ArrowRight className="w-4 h-4" />
+                  <Trash2 className="w-3.5 h-3.5" />
                 </button>
               </div>
+            ))}
+
+            <button
+              onClick={() => setShowForm(true)}
+              className="w-full py-2 border border-dashed border-gray-300 rounded-lg text-xs text-gray-500 hover:text-[#006B3F] hover:border-[#006B3F] flex items-center justify-center gap-1.5 transition-colors bg-white"
+            >
+              <Plus className="w-3.5 h-3.5" /> Add New Address
+            </button>
+          </div>
+        )}
+
+        {/* Address form */}
+        {(isLoading) ? (
+          <div className="h-32 bg-gray-100 rounded-lg animate-pulse" />
+        ) : formVisible && (
+          <form onSubmit={form.handleSubmit(onSubmit)} className="bg-white rounded-lg border border-gray-200 p-3 space-y-2">
+            <p className="text-xs font-bold text-gray-700 mb-1 flex items-center gap-1">
+              <MapPin className="w-3.5 h-3.5 text-[#006B3F]" /> Delivery Address
+            </p>
+
+            <div className="grid grid-cols-2 gap-2">
+              <div>
+                <label className={labelCls}>Full Name *</label>
+                <input {...form.register("fullName")} placeholder="Anamika Jaiswal" className={inputCls} />
+                {form.formState.errors.fullName && <p className="text-red-500 text-[10px] mt-0.5">{form.formState.errors.fullName.message}</p>}
+              </div>
+              <div>
+                <label className={labelCls}>Phone *</label>
+                <input {...form.register("phone")} placeholder="9876543210" className={inputCls} />
+                {form.formState.errors.phone && <p className="text-red-500 text-[10px] mt-0.5">{form.formState.errors.phone.message}</p>}
+              </div>
             </div>
-          )}
-        </div>
+
+            <div>
+              <label className={labelCls}>House / Flat / Street *</label>
+              <input {...form.register("addressLine1")} placeholder="123, MG Road" className={inputCls} />
+              {form.formState.errors.addressLine1 && <p className="text-red-500 text-[10px] mt-0.5">{form.formState.errors.addressLine1.message}</p>}
+            </div>
+
+            <div>
+              <label className={labelCls}>Area / Landmark (Optional)</label>
+              <input {...form.register("addressLine2")} placeholder="Near Central Mall" className={inputCls} />
+            </div>
+
+            <div className="grid grid-cols-2 gap-2">
+              <div>
+                <label className={labelCls}>City *</label>
+                <input {...form.register("city")} placeholder="Mumbai" className={inputCls} />
+                {form.formState.errors.city && <p className="text-red-500 text-[10px] mt-0.5">{form.formState.errors.city.message}</p>}
+              </div>
+              <div>
+                <label className={labelCls}>State *</label>
+                <input {...form.register("state")} placeholder="Maharashtra" className={inputCls} />
+                {form.formState.errors.state && <p className="text-red-500 text-[10px] mt-0.5">{form.formState.errors.state.message}</p>}
+              </div>
+            </div>
+
+            <div className="grid grid-cols-2 gap-2">
+              <div>
+                <label className={labelCls}>PIN Code *</label>
+                <input {...form.register("postalCode")} placeholder="400001" className={inputCls} />
+                {form.formState.errors.postalCode && <p className="text-red-500 text-[10px] mt-0.5">{form.formState.errors.postalCode.message}</p>}
+              </div>
+              <div>
+                <label className={labelCls}>Country *</label>
+                <input {...form.register("country")} className={inputCls} />
+              </div>
+            </div>
+
+            {addresses.length > 0 && (
+              <button type="button" onClick={() => setShowForm(false)} className="text-xs text-gray-400 hover:text-gray-600 underline mt-1">
+                ← Back to saved addresses
+              </button>
+            )}
+          </form>
+        )}
       </main>
+
+      {/* Sticky bottom — both buttons always visible */}
+      <div style={{ left: 0, right: 0 }} className="fixed bottom-0 z-50 bg-white border-t border-gray-200 shadow-[0_-2px_8px_rgba(0,0,0,0.08)] px-3 py-2.5 flex gap-2 w-full">
+        {formVisible ? (
+          <>
+            <button
+              type="button"
+              onClick={form.handleSubmit(onSubmit)}
+              disabled={createAddress.isPending}
+              className="flex-1 py-2.5 bg-[#006B3F] hover:bg-green-800 text-white font-bold rounded text-sm disabled:opacity-60"
+            >
+              {createAddress.isPending ? "Saving…" : "Save Address"}
+            </button>
+            <button
+              type="button"
+              onClick={handleContinue}
+              disabled={!selectedId}
+              className="flex-1 py-2.5 bg-[#F7941D] hover:bg-[#e8870f] text-white font-bold rounded text-sm disabled:opacity-40 flex items-center justify-center gap-1"
+            >
+              Continue <ArrowRight className="w-4 h-4" />
+            </button>
+          </>
+        ) : (
+          <>
+            <button
+              type="button"
+              onClick={() => setShowForm(true)}
+              className="flex-1 py-2.5 border-2 border-[#006B3F] text-[#006B3F] font-bold rounded text-sm flex items-center justify-center gap-1"
+            >
+              <Plus className="w-4 h-4" /> Add Address
+            </button>
+            <button
+              type="button"
+              onClick={handleContinue}
+              disabled={!selectedId}
+              className="flex-1 py-2.5 bg-[#006B3F] hover:bg-green-800 text-white font-bold rounded text-sm disabled:opacity-40 flex items-center justify-center gap-1"
+            >
+              Continue <ArrowRight className="w-4 h-4" />
+            </button>
+          </>
+        )}
+      </div>
     </div>
   );
 }
