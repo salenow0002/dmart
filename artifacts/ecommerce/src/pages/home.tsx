@@ -295,33 +295,68 @@ export default function Home() {
           </div>
         </div>
 
-        <div className="bg-white rounded-lg shadow-sm p-6 my-4">
-          <h2 className="text-lg font-bold text-gray-800 text-center mb-6">What Our Customers Say</h2>
-          <div className="grid md:grid-cols-3 gap-4">
-            {[
-              { name: "Priya Sharma", city: "Mumbai", text: "Amazing quality dry fruits at such low prices! The almonds are fresh and delivery was super fast. Highly recommend!", rating: 5 },
-              { name: "Rajesh Kumar", city: "Delhi", text: "Best online store for dry fruits. I ordered the combo pack and it was worth every rupee. Will definitely order again.", rating: 5 },
-              { name: "Anita Patel", city: "Ahmedabad", text: "The cashews and pistachios were of premium quality. COD option makes it very convenient. Great packaging too!", rating: 4 },
-            ].map((t, i) => (
-              <div key={i} className="border border-gray-100 rounded-lg p-4 hover:shadow-md transition-shadow">
-                <Quote className="w-6 h-6 text-[#006B3F] opacity-30 mb-2" />
-                <p className="text-sm text-gray-600 mb-3 leading-relaxed">{t.text}</p>
-                <div className="flex items-center gap-0.5 mb-2">
-                  {[...Array(5)].map((_, si) => (
-                    <Star key={si} className={`w-3.5 h-3.5 ${si < t.rating ? 'fill-[#F7941D] text-[#F7941D]' : 'text-gray-200'}`} />
-                  ))}
-                </div>
-                <div className="flex items-center gap-2">
-                  <div className="w-8 h-8 rounded-full bg-[#006B3F] flex items-center justify-center text-white text-xs font-bold">
-                    {t.name.charAt(0)}
+        {/* Customer Reviews — auto-scrolling marquee */}
+        <style>{`
+          @keyframes review-scroll {
+            0%   { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+          }
+          .review-track { animation: review-scroll 40s linear infinite; }
+          .review-track:hover { animation-play-state: paused; }
+        `}</style>
+        <div className="bg-white rounded-xl shadow-sm py-5 my-4">
+          <h2 className="text-base font-bold text-gray-800 text-center mb-1">⭐ What Our Customers Say</h2>
+          <p className="text-[11px] text-gray-400 text-center mb-4">Trusted by 50,000+ happy customers across India</p>
+          <div className="overflow-hidden">
+            <div className="review-track flex gap-3 w-max px-3">
+              {[...Array(2)].flatMap(() => [
+                { name: "Priya Sharma",    city: "Mumbai",      text: "Amazing quality almonds at such low prices! Delivery was super fast. Highly recommend!", rating: 5, color: "#006B3F" },
+                { name: "Rajesh Kumar",    city: "Delhi",       text: "Best online store for dry fruits. The combo pack was worth every rupee. Will order again!", rating: 5, color: "#1565C0" },
+                { name: "Anita Patel",     city: "Ahmedabad",   text: "Cashews and pistachios were premium quality. Great packaging, COD option is very convenient!", rating: 5, color: "#6A1B9A" },
+                { name: "Sunita Devi",     city: "Jaipur",      text: "Received within 2 days! The dry fruits were fresh and the price is much better than local shops.", rating: 5, color: "#B71C1C" },
+                { name: "Vikram Singh",    city: "Lucknow",     text: "Ordered walnuts and raisins. Quality is top-notch and packaging ensures no damage in transit.", rating: 5, color: "#E65100" },
+                { name: "Meena Iyer",      city: "Chennai",     text: "The Kaju Katli dry fruit pack was absolutely delicious. Will definitely purchase again 😊", rating: 5, color: "#00695C" },
+                { name: "Kavita Rao",      city: "Pune",        text: "Very impressed by the quality! Even the dates were fresh and juicy. 5 stars without a doubt.", rating: 5, color: "#4A148C" },
+                { name: "Deepak Gupta",    city: "Bhopal",      text: "Super fast delivery. Dry fruits were perfectly packed in airtight bags. Quality was great.", rating: 5, color: "#1B5E20" },
+                { name: "Asha Menon",      city: "Kochi",       text: "Love the freshness! Ordered for Diwali gifting and everyone loved it. Great pricing too.", rating: 5, color: "#880E4F" },
+                { name: "Rohit Sharma",    city: "Chandigarh",  text: "Best prices online for premium dry fruits. The almonds and cashews are so fresh!", rating: 5, color: "#0D47A1" },
+                { name: "Geeta Pandey",    city: "Varanasi",    text: "Packaging was excellent, no broken pieces. Fresh and tasty dry fruits at affordable rates.", rating: 5, color: "#006B3F" },
+                { name: "Sandeep Nair",    city: "Bangalore",   text: "Ordered 5 times already! Consistent quality and always delivered on time. Highly trusted.", rating: 5, color: "#37474F" },
+                { name: "Pooja Verma",     city: "Indore",      text: "Best value for money. I ordered mixed dry fruits combo and it was perfect for gifting.", rating: 5, color: "#7B1FA2" },
+                { name: "Arjun Mehta",     city: "Surat",       text: "Fresh and natural. No artificial flavors. The pistachios were absolutely top quality.", rating: 5, color: "#D84315" },
+                { name: "Lakshmi Reddy",   city: "Hyderabad",   text: "Excellent customer service. Got a damaged item replaced within 24 hours. Very trustworthy.", rating: 5, color: "#00796B" },
+                { name: "Ramesh Yadav",    city: "Patna",       text: "Great quality almonds and walnuts. My family uses these daily for health. Superb product!", rating: 5, color: "#1A237E" },
+                { name: "Shweta Tiwari",   city: "Nagpur",      text: "Ordered cashews and figs — both were amazing. Will be a regular customer from now on!", rating: 5, color: "#BF360C" },
+                { name: "Ajay Thakur",     city: "Shimla",      text: "Delivery to hills in just 4 days! So impressed. And the dry fruits were super fresh too.", rating: 5, color: "#2E7D32" },
+                { name: "Nisha Kapoor",    city: "Amritsar",    text: "Love the freshness and natural taste. No preservatives, just pure quality dry fruits.", rating: 5, color: "#6A1B9A" },
+                { name: "Manish Dubey",    city: "Raipur",      text: "100% genuine products. Bought twice and both times the quality was exactly as described.", rating: 5, color: "#00695C" },
+                { name: "Rekha Joshi",     city: "Udaipur",     text: "The mixed nuts combo is my go-to snack now. So fresh and reasonably priced. Must try!", rating: 5, color: "#AD1457" },
+                { name: "Suresh Pillai",   city: "Trivandrum",  text: "Very good quality. Trusted brand, fast shipping, and super helpful customer support team.", rating: 5, color: "#1565C0" },
+                { name: "Divya Agarwal",   city: "Meerut",      text: "Bought for my kids' tiffin. Love that everything is natural with no added sugar. 5 stars!", rating: 5, color: "#4E342E" },
+                { name: "Harish Soni",     city: "Jodhpur",     text: "Great Diwali hamper! Everyone in my office loved the dry fruit gift box. Very premium.", rating: 5, color: "#006B3F" },
+                { name: "Poonam Tiwari",   city: "Gwalior",     text: "Wonderful experience! Quick delivery and the figs, dates, and raisins were all so fresh.", rating: 5, color: "#283593" },
+              ]).map((r, i) => (
+                <div key={i} className="flex-shrink-0 bg-white border border-gray-100 rounded-2xl p-4 shadow-sm"
+                  style={{ width: 240 }}>
+                  <div className="flex items-center gap-0.5 mb-2">
+                    {[...Array(5)].map((_, si) => (
+                      <Star key={si} className="w-3 h-3 fill-[#F7941D] text-[#F7941D]" />
+                    ))}
                   </div>
-                  <div>
-                    <p className="text-sm font-bold text-gray-800">{t.name}</p>
-                    <p className="text-[10px] text-gray-400">{t.city}</p>
+                  <p className="text-xs text-gray-600 leading-relaxed mb-3 line-clamp-3">"{r.text}"</p>
+                  <div className="flex items-center gap-2 mt-auto">
+                    <div className="w-7 h-7 rounded-full flex items-center justify-center text-white text-xs font-bold shrink-0"
+                      style={{ background: r.color }}>
+                      {r.name.charAt(0)}
+                    </div>
+                    <div>
+                      <p className="text-xs font-bold text-gray-800 leading-none">{r.name}</p>
+                      <p className="text-[10px] text-gray-400 mt-0.5">📍 {r.city}</p>
+                    </div>
                   </div>
                 </div>
-              </div>
-            ))}
+              ))}
+            </div>
           </div>
         </div>
 
