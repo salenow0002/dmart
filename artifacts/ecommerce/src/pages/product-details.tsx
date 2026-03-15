@@ -293,7 +293,7 @@ export default function ProductDetails() {
         </div>
       )}
 
-      <main className="flex-1 py-4 pb-24 md:pb-4">
+      <main className="flex-1 py-4 pb-16 md:pb-4">
         <div className="max-w-6xl mx-auto px-3 sm:px-6">
 
           {/* Breadcrumb */}
