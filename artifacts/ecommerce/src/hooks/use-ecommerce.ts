@@ -19,22 +19,23 @@ import {
   getAdminGetStatsQueryKey
 } from "@workspace/api-client-react";
 import { getAuthHeaders } from "@/lib/utils";
+import { useUIStore } from "@/store/use-ui-store";
 import { useToast } from "@/hooks/use-toast";
 import { trackEvent } from "@/lib/tracking";
 
 // Wrappers for mutations to automatically attach headers and handle cache invalidation
 export function useAppAddToCart() {
   const qc = useQueryClient();
-  const { toast } = useToast();
+  const { openCart } = useUIStore();
   return useAddToCart({
     request: { headers: getAuthHeaders() },
     mutation: {
       onSuccess: (_data: unknown, variables: { data: { productId: number; quantity: number } }) => {
         qc.invalidateQueries({ queryKey: getGetCartQueryKey() });
         trackEvent("AddToCart", { content_ids: [variables?.data?.productId], currency: "INR" });
-        toast({ title: "Added to cart", description: "Item successfully added to your cart." });
+        openCart();
       },
-      onError: () => toast({ variant: "destructive", title: "Error", description: "Failed to add item." })
+      onError: () => {}
     }
   });
 }
