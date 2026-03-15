@@ -301,7 +301,7 @@ export default function Home() {
             0%   { transform: translateX(0); }
             100% { transform: translateX(-50%); }
           }
-          .review-track { animation: review-scroll 40s linear infinite; }
+          .review-track { animation: review-scroll 90s linear infinite; }
           .review-track:hover { animation-play-state: paused; }
         `}</style>
         <div className="bg-white rounded-xl shadow-sm py-5 my-4">
