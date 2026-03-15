@@ -147,16 +147,20 @@ export default function Home() {
 
       <div className="bg-white shadow-sm sticky top-14 sm:top-16 z-40 border-b border-gray-100">
         <div className="max-w-7xl mx-auto px-4">
-          <div className="flex gap-2 overflow-x-auto py-3 scrollbar-hide">
+          <div className="flex gap-1.5 overflow-x-auto py-2.5 scrollbar-hide">
             {CATEGORY_ICONS.map(cat => {
               const matchedCat = categories.find(c => c.slug === cat.slug);
               const isActive = cat.slug === "" ? !selectedCatId : (matchedCat && String(matchedCat.id) === selectedCatId);
               return (
                 <button key={cat.slug}
                   onClick={() => setSelectedCatId(cat.slug === "" ? "" : (matchedCat ? String(matchedCat.id) : ""))}
-                  className={`flex flex-col items-center gap-1 px-4 py-1 rounded-full shrink-0 text-xs font-medium transition-all ${isActive ? 'bg-[#006B3F] text-white' : 'text-gray-700 hover:bg-gray-100'}`}>
-                  <span className="text-xl">{cat.icon}</span>
-                  <span>{cat.label}</span>
+                  className={`flex flex-col items-center gap-0.5 px-3 py-1.5 rounded-2xl shrink-0 text-[11px] font-semibold transition-all select-none
+                    ${isActive
+                      ? 'bg-[#006B3F] text-white shadow-[0_4px_0_#004428] active:shadow-[0_1px_0_#004428] active:translate-y-[3px]'
+                      : 'bg-white text-gray-700 shadow-[0_4px_0_#d1d5db] hover:shadow-[0_3px_0_#d1d5db] active:shadow-[0_1px_0_#d1d5db] active:translate-y-[3px] border border-gray-100'
+                    }`}>
+                  <span className="text-lg leading-tight">{cat.icon}</span>
+                  <span className="leading-none">{cat.label}</span>
                 </button>
               );
             })}
