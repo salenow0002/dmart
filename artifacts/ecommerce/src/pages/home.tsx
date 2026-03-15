@@ -207,23 +207,6 @@ export default function Home() {
           </div>
         )}
 
-        <div className="bg-white rounded-lg shadow-sm mb-4 px-4 py-3 grid grid-cols-2 sm:grid-cols-4 gap-3">
-          {[
-            { icon: <Truck className="w-5 h-5 text-[#006B3F]" />, label: "Free Delivery", sub: "On all orders" },
-            { icon: "🛡️", label: "COD Available", sub: "Pay on delivery" },
-            { icon: "🔄", label: "Easy Returns", sub: "7-day policy" },
-            { icon: "📞", label: "24/7 Support", sub: "Always here" },
-          ].map(b => (
-            <div key={b.label} className="flex items-center gap-2">
-              {typeof b.icon === 'string' ? <span className="text-xl">{b.icon}</span> : b.icon}
-              <div>
-                <div className="text-xs font-bold text-gray-800">{b.label}</div>
-                <div className="text-[10px] text-gray-500">{b.sub}</div>
-              </div>
-            </div>
-          ))}
-        </div>
-
         <div className="bg-white rounded-lg shadow-sm">
           <div className="px-4 py-3 border-b flex items-center justify-between">
             <h2 className="text-base font-bold text-gray-800">
@@ -342,6 +325,23 @@ export default function Home() {
               <button className="bg-[#F7941D] text-gray-900 font-bold px-6 py-2.5 rounded-lg hover:bg-yellow-400 text-sm shrink-0">Subscribe</button>
             </div>
           </div>
+        </div>
+
+        <div className="bg-white rounded-lg shadow-sm mb-4 px-4 py-4 grid grid-cols-2 sm:grid-cols-4 gap-4">
+          {[
+            { icon: <Truck className="w-6 h-6 text-[#006B3F]" />, label: "Free Delivery", sub: "On all orders" },
+            { icon: "🛡️", label: "COD Available", sub: "Pay on delivery" },
+            { icon: "🔄", label: "Easy Returns", sub: "7-day policy" },
+            { icon: "📞", label: "24/7 Support", sub: "Always here" },
+          ].map(b => (
+            <div key={b.label} className="flex items-center gap-3">
+              {typeof b.icon === 'string' ? <span className="text-2xl">{b.icon}</span> : b.icon}
+              <div>
+                <div className="text-sm font-bold text-gray-800">{b.label}</div>
+                <div className="text-xs text-gray-500">{b.sub}</div>
+              </div>
+            </div>
+          ))}
         </div>
       </main>
       <Footer />
