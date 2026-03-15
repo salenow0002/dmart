@@ -24,6 +24,56 @@ if (!process.env.JWT_SECRET) {
 const JWT_SECRET = process.env.JWT_SECRET;
 const upload = multer({ storage: multer.memoryStorage(), limits: { fileSize: 5 * 1024 * 1024 } });
 
+// ── Live Visitor Tracking ───────────────────────────────────────────
+interface VisitorSession {
+  sessionId: string;
+  page: string;
+  pageName: string;
+  state: string;
+  lastSeen: number;
+}
+const liveVisitors = new Map<string, VisitorSession>();
+const SESSION_TTL = 65000;
+setInterval(() => {
+  const now = Date.now();
+  for (const [id, s] of liveVisitors) { if (now - s.lastSeen > SESSION_TTL) liveVisitors.delete(id); }
+}, 30000);
+
+function resolvePageName(page: string): string {
+  const map: Record<string, string> = {
+    "/": "🏠 Home", "/products": "🛍️ All Products", "/cart": "🛒 Cart",
+    "/checkout/address": "📍 Checkout – Address", "/checkout/payment": "💳 Checkout – Payment",
+    "/orders": "📦 My Orders", "/wishlist": "❤️ Wishlist",
+    "/about": "ℹ️ About", "/contact": "📞 Contact", "/search": "🔍 Search",
+  };
+  if (map[page]) return map[page];
+  if (page.startsWith("/product/")) return "🥜 Product Detail";
+  if (page.startsWith("/orders/")) return "📋 Order Detail";
+  if (page.startsWith("/category/")) return "📂 Category";
+  return page;
+}
+
+router.post("/heartbeat", (req: Request, res: Response) => {
+  const { sessionId, page, state } = req.body as { sessionId?: string; page?: string; state?: string };
+  if (!sessionId || !page) { res.status(400).json({ error: "Missing fields" }); return; }
+  liveVisitors.set(sessionId, { sessionId, page, pageName: resolvePageName(page), state: state || "Unknown", lastSeen: Date.now() });
+  res.json({ ok: true });
+});
+
+router.get("/live-visitors", authenticateAdmin, (_req: AdminRequest, res: Response) => {
+  const now = Date.now();
+  const active = Array.from(liveVisitors.values()).filter(v => now - v.lastSeen < SESSION_TTL);
+  const pageMap = new Map<string, number>();
+  const stateMap = new Map<string, number>();
+  for (const v of active) {
+    pageMap.set(v.pageName, (pageMap.get(v.pageName) || 0) + 1);
+    if (v.state && v.state !== "Unknown") stateMap.set(v.state, (stateMap.get(v.state) || 0) + 1);
+  }
+  const pages = Array.from(pageMap.entries()).map(([name, count]) => ({ name, count })).sort((a, b) => b.count - a.count);
+  const states = Array.from(stateMap.entries()).map(([name, count]) => ({ name, count })).sort((a, b) => b.count - a.count);
+  res.json({ total: active.length, pages, states, updatedAt: now });
+});
+
 function authenticateAdmin(req: AdminRequest, res: Response, next: NextFunction) {
   const authHeader = req.headers.authorization;
   if (!authHeader || !authHeader.startsWith("Bearer ")) {

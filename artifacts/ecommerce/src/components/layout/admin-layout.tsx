@@ -1,5 +1,5 @@
 import { Link, useLocation } from "wouter";
-import { LayoutDashboard, Package, ShoppingCart, Users, Settings, LogOut, Image, Upload, BarChart3, Tag, Menu, X, Ticket } from "lucide-react";
+import { LayoutDashboard, Package, ShoppingCart, Users, Settings, LogOut, Image, Upload, BarChart3, Tag, Menu, X, Ticket, Radio } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useAdminStore } from "@/store/use-admin-store";
 import { clearAdminToken } from "@/lib/admin-api";
@@ -30,6 +30,7 @@ export function AdminLayout({ children }: { children: React.ReactNode }) {
     { href: "/admin/customers", label: "Customers", icon: Users },
     { href: "/admin/banners", label: "Banners", icon: Image },
     { href: "/admin/coupons", label: "Coupons", icon: Ticket },
+    { href: "/admin/live-view", label: "Live View", icon: Radio },
     { href: "/admin/csv-import", label: "CSV Import", icon: Upload },
     { href: "/admin/analytics", label: "Analytics", icon: BarChart3 },
     { href: "/admin/settings", label: "Settings", icon: Settings },

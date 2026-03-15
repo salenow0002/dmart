@@ -46,6 +46,7 @@ export default function AddressPage() {
         setShowForm(false);
         setSelectedId(newAddr.id);
         form.reset({ isDefault: false, country: "India" });
+        if (values.state) sessionStorage.setItem("_ustate", values.state);
       }
     });
   };

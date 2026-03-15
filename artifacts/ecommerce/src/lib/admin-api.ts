@@ -117,6 +117,7 @@ export const adminApi = {
   updateCoupon: (id: number, data: CouponFormData) => adminFetch(`/coupons/${id}`, { method: "PUT", body: JSON.stringify(data) }),
   deleteCoupon: (id: number) => adminFetch(`/coupons/${id}`, { method: "DELETE" }),
   getAnalytics: (days: number = 30) => adminFetch(`/analytics?days=${days}`),
+  getLiveVisitors: () => adminFetch("/live-visitors"),
   importCSV: async (file: File) => {
     const token = getToken();
     const formData = new FormData();

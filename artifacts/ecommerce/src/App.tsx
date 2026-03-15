@@ -4,8 +4,8 @@ import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { useEffect, useRef } from "react";
 import { useSettingsStore } from "@/store/use-settings-store";
-import NotFound from "@/pages/not-found";
 
+import NotFound from "@/pages/not-found";
 import Home from "@/pages/home";
 import ProductDetails from "@/pages/product-details";
 import ProductsPage from "@/pages/products";
@@ -34,16 +34,41 @@ import AdminCSVImport from "@/pages/admin/csv-import";
 import AdminAnalytics from "@/pages/admin/analytics";
 import AdminSettings from "@/pages/admin/settings";
 import AdminCoupons from "@/pages/admin/coupons";
+import AdminLiveView from "@/pages/admin/live-view";
 import LoginPage from "@/pages/login";
 import CategoryPage from "@/pages/category";
 import SearchPage from "@/pages/search";
 
 const queryClient = new QueryClient();
 
+const HEARTBEAT_URL = `${import.meta.env.BASE_URL}api/admin/heartbeat`.replace(/\/\//g, "/");
+
+function useHeartbeat() {
+  const [location] = useLocation();
+  useEffect(() => {
+    let sid = sessionStorage.getItem("_sid");
+    if (!sid) {
+      sid = Math.random().toString(36).slice(2) + Date.now().toString(36);
+      sessionStorage.setItem("_sid", sid);
+    }
+    const state = sessionStorage.getItem("_ustate") || "";
+    const send = () =>
+      fetch(HEARTBEAT_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ sessionId: sid, page: location, state }),
+      }).catch(() => {});
+    send();
+    const t = setInterval(send, 30000);
+    return () => clearInterval(t);
+  }, [location]);
+}
+
 function AppBootstrap() {
   const { loadSettings, getSetting, loaded } = useSettingsStore();
   const [location] = useLocation();
   const prevLocation = useRef(location);
+  useHeartbeat();
 
   useEffect(() => { loadSettings(); }, []);
 
@@ -122,6 +147,7 @@ function Router() {
       <Route path="/admin/analytics" component={AdminAnalytics} />
       <Route path="/admin/coupons" component={AdminCoupons} />
       <Route path="/admin/settings" component={AdminSettings} />
+      <Route path="/admin/live-view" component={AdminLiveView} />
 
       <Route component={NotFound} />
     </Switch>
