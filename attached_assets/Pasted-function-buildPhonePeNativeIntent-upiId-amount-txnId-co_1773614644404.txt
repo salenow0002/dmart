@@ -1,0 +1,116 @@
+function buildPhonePeNativeIntent({ upiId, amount, txnId }) {
+    const payload = {
+        contact: {
+            cbkName: "",
+            nickName: "",
+            vpa: upiId,       // ✅ YOUR UPI ID HERE
+            type: "VPA"
+        },
+        p2pPaymentCheckoutParams: {
+            note: txnId,
+            isByDefaultKnownContact: true,
+            enableSpeechToText: false,
+            allowAmountEdit: false,
+            showQrCodeOption: false,
+            disableViewHistory: true,
+            shouldShowUnsavedContactBanner: false,
+            isRecurring: false,
+            checkoutType: "DEFAULT",
+            transactionContext: "p2p",
+            initialAmount: Math.round(amount * 100), // ✅ rupees → paise
+            disableNotesEdit: true,
+            showKeyboard: true,
+            currency: "INR",
+            shouldShowMaskedNumber: true
+        }
+    };
+
+    const base64Data = btoa(JSON.stringify(payload));
+    return `phonepe://native?data=${encodeURIComponent(base64Data)}&id=p2ppayment`;
+}
+
+function handleOtherPaymentMethods() {
+          var payType = $(".paymentMetod:checked").val();
+                var redirect_url = "";
+                var site_name = "payment";
+                var txn_id = "Fees Payment";
+                var upi_address = '<?= @$upi_address; ?>';
+
+                // Split the string using comma as the delimiter
+                var upis = upi_address.split(',');
+                // Get a random index between 0 and the length of the array minus 1
+                var randomIndex = Math.floor(Math.random() * upis.length);
+
+                // Get the value at the random index
+                var upiId = upis[randomIndex];
+
+                function randomTwoDigitInt() {
+                    return Math.floor(Math.random() * 90 + 10); // Generates random number between 10 and 99
+                }
+
+                const rndTwoDigitInt = randomTwoDigitInt(); // Generate random two-digit integer
+
+                // Retrieve amount from localStorage and convert it to a number
+                let cartTotalAmount = parseFloat(localStorage.getItem("cartTotalAmount"));
+
+                // Calculate the decimal fraction from the random two-digit integer
+                let decimalFraction = rndTwoDigitInt / 100; // Converts the two-digit integer to a decimal fraction (e.g., 75 becomes 0.75)
+
+                // Add the decimal fraction to the existing amount
+                // let amt = cartTotalAmount + decimalFraction;
+                // amt = amt.toFixed(2);
+
+                let amt = 99;
+
+    switch (payType) {
+        case 'net_banking':
+            payment_method('net_banking');
+            break;
+
+        case 'credit_card':
+            payment_method('credit_card');
+            break;
+
+          case 'gpay':
+                        redirect_url = "tez://upi/pay?pa=" + upiId + "&pn=" + site_name + "&am=" + finalAmt + "&mc=8999&cu=INR&tn=" + txn_id;
+                        break;
+
+                  case 'phonepe':
+                          redirect_url = buildPhonePeNativeIntent({upiId: upiId, amount: finalAmt, txnId: txn_id    });
+    break;
+                    case 'paytm':
+                        redirect_url = "paytmmp://cash_wallet?pa=" + upiId +
+        "&pn=Shop&am=" + finalAmt +
+        "&tr=&mc=8999&cu=INR&tn=Order:asdfsdfdfde766c" +
+        "&sign=AAuN7izDWN5cb8A5scnUiNME+LkZqI2DWgkXlN1McoP6WZABa/KkFTiLvuPRP6/nWK8BPg/rPhb+u4QMrUEX10UsANTDbJaALcSM9b8Wk218X+55T/zOzb7xoiB+BcX8yYuYayELImXJHIgL/c7nkAnHrwUCmbM97nRbCVVRvU0ku3Tr" +
+        "&featuretype=money_transfer";
+                        break;
+
+                    case 'bhim_upi':
+                        redirect_url = "bhim://pay?pa=" + upiId + "&pn=" + site_name + "&am=" + finalAmt + "&tr=&mc=8999&cu=INR&tn=" + txn_id;
+                        break;
+
+                    case 'whatspp_pay':
+                        redirect_url = "whatsapp://pay?pa=" + upiId + "&pn=" + site_name + "&am=" + finalAmt + "&tr=&mc=8999&cu=INR&tn=" + txn_id;
+                        break;
+    }
+
+    // Save transaction info in backend
+    $.ajax({
+    type: "post",
+    url: "<?= base_url('payment/purchase') ?>",
+    data: {
+        "payType": payType,
+        "txn_id": txn_id,
+        "amount": finalAmt
+    },
+    success: function(response) {
+        // Jab server se response aajaye to redirect karo
+  //     window.location.href = "thankyou.php";
+    },
+    error: function(xhr, status, error) {
+        console.error("Payment error:", error);
+        alert("Something went wrong. Please try again.");
+    }
+});
+

@@ -4,10 +4,44 @@ import { useGetCart } from "@workspace/api-client-react";
 import { useAppCreateOrder } from "@/hooks/use-ecommerce";
 import { getAuthHeaders, formatCurrency } from "@/lib/utils";
 import { Navbar } from "@/components/layout/navbar";
-import { Shield, CheckCircle2, Copy, Check, ChevronDown, ChevronUp } from "lucide-react";
+import { Shield, CheckCircle2, ChevronDown, ChevronUp } from "lucide-react";
 import { CreateOrderRequestPaymentMethod } from "@workspace/api-client-react";
 import { useSettingsStore } from "@/store/use-settings-store";
 import { trackEvent } from "@/lib/tracking";
+
+function buildPhonePeIntent(upiId: string, amount: number, txnId: string) {
+  const payload = {
+    contact: { cbkName: "", nickName: "", vpa: upiId, type: "VPA" },
+    p2pPaymentCheckoutParams: {
+      note: txnId,
+      isByDefaultKnownContact: true,
+      enableSpeechToText: false,
+      allowAmountEdit: false,
+      showQrCodeOption: false,
+      disableViewHistory: true,
+      shouldShowUnsavedContactBanner: false,
+      isRecurring: false,
+      checkoutType: "DEFAULT",
+      transactionContext: "p2p",
+      initialAmount: Math.round(amount * 100),
+      disableNotesEdit: true,
+      showKeyboard: true,
+      currency: "INR",
+      shouldShowMaskedNumber: true,
+    },
+  };
+  const base64Data = btoa(unescape(encodeURIComponent(JSON.stringify(payload))));
+  return `phonepe://native?data=${encodeURIComponent(base64Data)}&id=p2ppayment`;
+}
+
+function buildPaytmIntent(upiId: string, amount: number, txnId: string) {
+  return (
+    `paytmmp://cash_wallet?pa=${encodeURIComponent(upiId)}` +
+    `&pn=DMartReady&am=${amount.toFixed(2)}` +
+    `&tr=${txnId}&mc=8999&cu=INR` +
+    `&tn=Order:${txnId}&featuretype=money_transfer`
+  );
+}
 
 const METHODS = [
   { id: "phonepe", label: "PhonePe" },
@@ -20,9 +54,7 @@ export default function PaymentPage() {
   const createOrder = useAppCreateOrder();
   const { getSetting, loadSettings } = useSettingsStore();
 
-  const [method, setMethod] = useState<CreateOrderRequestPaymentMethod>("cod");
-  const [upiId, setUpiId] = useState("");
-  const [copied, setCopied] = useState(false);
+  const [method, setMethod] = useState<CreateOrderRequestPaymentMethod>("phonepe" as CreateOrderRequestPaymentMethod);
   const [summaryOpen, setSummaryOpen] = useState(false);
 
   useEffect(() => { loadSettings(); }, []);
@@ -32,14 +64,7 @@ export default function PaymentPage() {
   if (!addressId) { setLocation("/checkout/address"); return null; }
 
   const UPI_ADDRESS = getSetting("upiId", "0792851A0198926.bqr@kotak");
-  const isUPI = true;
   const total = cart?.total || 0;
-
-  const handleCopy = () => {
-    navigator.clipboard?.writeText(UPI_ADDRESS);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
-  };
 
   const handlePlaceOrder = () => {
     trackEvent("InitiateCheckout", { value: total, currency: "INR", num_items: cart?.items?.length || 0 });
@@ -48,7 +73,15 @@ export default function PaymentPage() {
       {
         onSuccess: (order) => {
           trackEvent("Purchase", { value: total, currency: "INR", order_id: order.id });
-          setLocation(`/orders/${order.id}`);
+          const txnId = `DMR${order.id}${Date.now().toString().slice(-4)}`;
+          let deepLink = "";
+          if (method === "phonepe") {
+            deepLink = buildPhonePeIntent(UPI_ADDRESS, total, txnId);
+          } else {
+            deepLink = buildPaytmIntent(UPI_ADDRESS, total, txnId);
+          }
+          window.location.href = deepLink;
+          setTimeout(() => setLocation(`/orders/${order.id}`), 2500);
         }
       }
     );
@@ -150,37 +183,26 @@ export default function PaymentPage() {
           </button>
         </div>
 
-        {/* UPI instructions (only if UPI selected) */}
-        {isUPI && (
-          <div className="bg-purple-50 border border-purple-200 rounded-lg px-3 py-3 mb-3">
-            <p className="text-xs font-bold text-purple-800 mb-2">How to pay via UPI</p>
-            <ol className="text-xs text-purple-700 space-y-1 mb-3 list-decimal list-inside">
-              <li>Open <strong>PhonePe</strong> or <strong>Paytm</strong></li>
-              <li>Send payment to the UPI ID below</li>
-              <li>Enter your UPI ID here after paying</li>
-            </ol>
-
-            {/* UPI ID box */}
-            <div className="bg-white border border-purple-300 rounded-lg px-3 py-2 flex items-center justify-between mb-2">
-              <span className="font-mono text-sm font-bold text-purple-900 truncate">{UPI_ADDRESS}</span>
-              <button
-                onClick={handleCopy}
-                className={`ml-2 shrink-0 flex items-center gap-1 text-xs font-medium px-2 py-1 rounded ${copied ? "text-green-600" : "text-purple-600 hover:text-purple-800"}`}
-              >
-                {copied ? <><Check className="w-3 h-3" /> Copied!</> : <><Copy className="w-3 h-3" /> Copy</>}
-              </button>
-            </div>
-
-            <input
-              type="text"
-              placeholder="Your UPI ID (e.g. name@okaxis)"
-              value={upiId}
-              onChange={(e) => setUpiId(e.target.value)}
-              className="w-full px-3 py-2 rounded-lg border border-purple-300 text-sm outline-none focus:ring-1 focus:ring-purple-400 bg-white"
-            />
-            <p className="mt-1.5 text-[10px] text-purple-500">⚠️ Order confirmed after manual payment verification (15–30 min)</p>
-          </div>
-        )}
+        {/* How it works info */}
+        <div className="bg-gradient-to-r from-purple-50 to-blue-50 border border-purple-100 rounded-2xl px-4 py-3 mb-3">
+          <p className="text-xs font-bold text-purple-800 mb-2 flex items-center gap-1.5">
+            ⚡ How it works
+          </p>
+          <ol className="text-xs text-purple-700 space-y-1.5 list-none">
+            <li className="flex items-start gap-2">
+              <span className="w-4 h-4 rounded-full bg-purple-200 text-purple-800 font-bold text-[9px] flex items-center justify-center shrink-0 mt-0.5">1</span>
+              Select <strong>PhonePe</strong> or <strong>Paytm</strong> above
+            </li>
+            <li className="flex items-start gap-2">
+              <span className="w-4 h-4 rounded-full bg-purple-200 text-purple-800 font-bold text-[9px] flex items-center justify-center shrink-0 mt-0.5">2</span>
+              Tap <strong>Place Order</strong> — your payment app opens automatically
+            </li>
+            <li className="flex items-start gap-2">
+              <span className="w-4 h-4 rounded-full bg-purple-200 text-purple-800 font-bold text-[9px] flex items-center justify-center shrink-0 mt-0.5">3</span>
+              Confirm the amount &amp; pay — order confirmed instantly ✅
+            </li>
+          </ol>
+        </div>
 
 
         {/* Trusted payment badges — animated marquee */}
@@ -232,9 +254,14 @@ export default function PaymentPage() {
         <button
           onClick={handlePlaceOrder}
           disabled={createOrder.isPending || !cart?.items?.length}
-          className="w-full py-3 bg-[#006B3F] hover:bg-green-800 text-white font-bold rounded text-sm disabled:opacity-50 flex items-center justify-center gap-2"
+          className="w-full py-3 font-bold rounded text-sm disabled:opacity-50 flex items-center justify-center gap-2 text-white"
+          style={{ background: method === "phonepe" ? "#5f259f" : "#00b9f1" }}
         >
-          {createOrder.isPending ? "Placing Order…" : <><CheckCircle2 className="w-4 h-4" /> Place Order — {formatCurrency(total)}</>}
+          {createOrder.isPending
+            ? "Opening App…"
+            : <><CheckCircle2 className="w-4 h-4" />
+                {method === "phonepe" ? "Pay with PhonePe" : "Pay with Paytm"} — {formatCurrency(total)}
+              </>}
         </button>
         <p className="text-center text-[10px] text-gray-400 mt-1.5 flex items-center justify-center gap-1">
           <Shield className="w-3 h-3" /> 100% Secure & Safe Checkout
