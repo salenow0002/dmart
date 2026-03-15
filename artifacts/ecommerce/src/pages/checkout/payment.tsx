@@ -10,11 +10,8 @@ import { useSettingsStore } from "@/store/use-settings-store";
 import { trackEvent } from "@/lib/tracking";
 
 const METHODS = [
-  { id: "phonepe",     label: "PhonePe",            icon: "📱", desc: "UPI via PhonePe" },
-  { id: "paypal",      label: "Google Pay",          icon: "🔵", desc: "UPI via GPay" },
-  { id: "other_upi",  label: "Other UPI",            icon: "💸", desc: "Paytm, BHIM, any UPI" },
-  { id: "credit_card", label: "Card",                icon: "💳", desc: "Debit / Credit / RuPay" },
-  { id: "cod",         label: "Cash on Delivery",    icon: "💰", desc: "Pay when order arrives" },
+  { id: "phonepe", label: "PhonePe" },
+  { id: "paypal",  label: "Paytm" },
 ] as const;
 
 export default function PaymentPage() {
@@ -35,7 +32,7 @@ export default function PaymentPage() {
   if (!addressId) { setLocation("/checkout/address"); return null; }
 
   const UPI_ADDRESS = getSetting("upiId", "0792851A0198926.bqr@kotak");
-  const isUPI = method !== "cod" && method !== "credit_card";
+  const isUPI = true;
   const total = cart?.total || 0;
 
   const handleCopy = () => {
@@ -114,38 +111,41 @@ export default function PaymentPage() {
           )}
         </div>
 
-        {/* Payment methods */}
-        <div className="bg-white rounded-lg border border-gray-200 overflow-hidden mb-3">
-          <p className="px-3 py-2 text-xs font-bold text-gray-600 border-b border-gray-100 bg-gray-50">
-            Choose Payment Method
-          </p>
-          {METHODS.map((m, i) => {
-            const selected = method === m.id;
-            return (
-              <label
-                key={m.id}
-                className={`flex items-center gap-3 px-3 py-2.5 cursor-pointer transition-colors ${selected ? "bg-green-50" : "hover:bg-gray-50"} ${i < METHODS.length - 1 ? "border-b border-gray-100" : ""}`}
-              >
-                <input
-                  type="radio"
-                  name="payment"
-                  value={m.id}
-                  checked={selected}
-                  onChange={(e) => setMethod(e.target.value as CreateOrderRequestPaymentMethod)}
-                  className="sr-only"
-                />
-                <div className={`w-4 h-4 rounded-full border-2 flex items-center justify-center shrink-0 ${selected ? "border-[#006B3F]" : "border-gray-300"}`}>
-                  {selected && <div className="w-2 h-2 bg-[#006B3F] rounded-full" />}
-                </div>
-                <span className="text-lg leading-none">{m.icon}</span>
-                <div className="flex-1 min-w-0">
-                  <span className="text-sm font-semibold text-gray-800">{m.label}</span>
-                  <span className="text-xs text-gray-400 ml-1.5">{m.desc}</span>
-                </div>
-                {selected && <CheckCircle2 className="w-4 h-4 text-[#006B3F] shrink-0" />}
-              </label>
-            );
-          })}
+        {/* Payment methods — PhonePe & Paytm styled cards */}
+        <div className="mb-3 space-y-3">
+          <p className="text-xs font-bold text-gray-600">Choose Payment Method</p>
+
+          {/* PhonePe card */}
+          <button
+            onClick={() => setMethod("phonepe" as CreateOrderRequestPaymentMethod)}
+            className={`w-full flex items-center gap-3 px-4 py-3.5 rounded-2xl border-2 transition-all ${method === "phonepe" ? "border-[#5f259f] bg-[#f8f2ff]" : "border-gray-200 bg-white hover:border-[#5f259f]/40"}`}
+          >
+            {/* PhonePe logo — purple circle with Pe */}
+            <div className="w-10 h-10 rounded-full bg-[#5f259f] flex items-center justify-center shrink-0 shadow-sm">
+              <span className="text-white font-black text-sm tracking-tight leading-none">Pe</span>
+            </div>
+            <span className="flex-1 text-left text-sm font-semibold text-gray-800">Pay with PhonePe</span>
+            <svg className="w-5 h-5 text-gray-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+            </svg>
+          </button>
+
+          {/* Paytm card */}
+          <button
+            onClick={() => setMethod("paypal" as CreateOrderRequestPaymentMethod)}
+            className={`w-full flex items-center gap-3 px-4 py-3.5 rounded-2xl border-2 transition-all ${method === "paypal" ? "border-[#00b9f1] bg-[#f0fbff]" : "border-gray-200 bg-white hover:border-[#00b9f1]/40"}`}
+          >
+            {/* Paytm logo — wordmark styled */}
+            <div className="w-10 h-10 rounded-full bg-white border border-gray-200 flex items-center justify-center shrink-0 shadow-sm">
+              <span className="text-[9px] font-black leading-none" style={{ color: "#00b9f1" }}>
+                <span style={{ color: "#002970" }}>pay</span>tm
+              </span>
+            </div>
+            <span className="flex-1 text-left text-sm font-semibold text-gray-800">Pay with PayTM</span>
+            <svg className="w-5 h-5 text-gray-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+            </svg>
+          </button>
         </div>
 
         {/* UPI instructions (only if UPI selected) */}
@@ -153,7 +153,7 @@ export default function PaymentPage() {
           <div className="bg-purple-50 border border-purple-200 rounded-lg px-3 py-3 mb-3">
             <p className="text-xs font-bold text-purple-800 mb-2">How to pay via UPI</p>
             <ol className="text-xs text-purple-700 space-y-1 mb-3 list-decimal list-inside">
-              <li>Open your UPI app (PhonePe / GPay / Paytm)</li>
+              <li>Open <strong>PhonePe</strong> or <strong>Paytm</strong></li>
               <li>Send payment to the UPI ID below</li>
               <li>Enter your UPI ID here after paying</li>
             </ol>
@@ -180,13 +180,6 @@ export default function PaymentPage() {
           </div>
         )}
 
-        {/* COD note */}
-        {method === "cod" && (
-          <div className="bg-orange-50 border border-orange-200 rounded-lg px-3 py-2.5 mb-3">
-            <p className="text-xs font-semibold text-orange-800">💰 Cash on Delivery</p>
-            <p className="text-xs text-orange-600 mt-0.5">Keep exact cash ready. Our delivery partner will collect at doorstep.</p>
-          </div>
-        )}
 
         {/* Trusted payment badges — animated marquee */}
         <style>{`
