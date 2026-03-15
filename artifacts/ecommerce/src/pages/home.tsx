@@ -32,7 +32,6 @@ function FlashSaleTimer() {
   useEffect(() => {
     const endOfDay = new Date();
     endOfDay.setHours(23, 59, 59, 999);
-
     const tick = () => {
       const now = new Date();
       const diff = endOfDay.getTime() - now.getTime();
@@ -53,9 +52,9 @@ function FlashSaleTimer() {
   return (
     <div className="flex items-center gap-1">
       {[time.hours, time.minutes, time.seconds].map((v, i) => (
-        <span key={i} className="flex items-center">
-          <span className="bg-white text-[#006B3F] font-mono font-bold text-sm px-1.5 py-0.5 rounded">{pad(v)}</span>
-          {i < 2 && <span className="text-white font-bold mx-0.5">:</span>}
+        <span key={i} className="flex items-center gap-1">
+          <span className="bg-[#1a4a2e] text-[#F7941D] font-mono font-bold text-xs px-2 py-1 rounded-md min-w-[28px] text-center border border-[#F7941D]/30">{pad(v)}</span>
+          {i < 2 && <span className="text-[#F7941D] font-black text-sm leading-none">:</span>}
         </span>
       ))}
     </div>
@@ -173,13 +172,25 @@ export default function Home() {
 
         {featuredProducts.length > 0 && (
           <div className="mb-4">
-            <div className="bg-[#006B3F] rounded-t-lg px-3 py-2.5 flex items-center justify-between gap-2">
-              <div className="flex items-center gap-1.5 min-w-0">
-                <Zap className="w-4 h-4 text-[#F7941D] fill-[#F7941D] shrink-0" />
-                <h2 className="text-white font-bold text-sm sm:text-lg whitespace-nowrap">Flash Sale</h2>
+            <style>{`
+              @keyframes fire-bounce { 0%,100%{transform:translateY(0) scale(1)} 40%{transform:translateY(-3px) scale(1.15)} 70%{transform:translateY(1px) scale(0.95)} }
+              @keyframes zap-glow { 0%,100%{filter:drop-shadow(0 0 2px #F7941D)} 50%{filter:drop-shadow(0 0 8px #F7941D) drop-shadow(0 0 14px #ffb347)} }
+              @keyframes badge-pulse { 0%,100%{box-shadow:0 0 0 0 rgba(247,148,29,0.5)} 50%{box-shadow:0 0 0 5px rgba(247,148,29,0)} }
+              .fire-icon { animation: fire-bounce 0.8s ease-in-out infinite; display:inline-block; }
+              .zap-icon { animation: zap-glow 1s ease-in-out infinite; }
+              .flash-badge { animation: badge-pulse 1.5s ease-in-out infinite; }
+            `}</style>
+            <div className="bg-[#006B3F] rounded-t-lg px-3 py-2 flex items-center justify-between gap-2">
+              <div className="flex items-center gap-2 min-w-0">
+                {/* Animated logo */}
+                <div className="flash-badge flex items-center gap-1 bg-[#F7941D] px-2 py-1 rounded-lg shrink-0">
+                  <span className="fire-icon text-base leading-none">🔥</span>
+                  <Zap className="zap-icon w-3.5 h-3.5 text-white fill-white" />
+                </div>
+                <h2 className="text-white font-black text-sm tracking-wide whitespace-nowrap uppercase">Flash Sale</h2>
                 <FlashSaleTimer />
               </div>
-              <Link href="/products" className="text-[#F7941D] text-xs sm:text-sm font-bold flex items-center gap-0.5 hover:underline shrink-0 whitespace-nowrap">
+              <Link href="/products" className="text-[#F7941D] text-xs font-bold flex items-center gap-0.5 hover:underline shrink-0 whitespace-nowrap">
                 View All <ArrowRight className="w-3.5 h-3.5" />
               </Link>
             </div>
