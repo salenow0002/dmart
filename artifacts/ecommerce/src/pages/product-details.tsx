@@ -41,7 +41,7 @@ function StarRow({ rating, size = 14 }: { rating: number; size?: number }) {
 }
 
 // ─── Review Slider ─────────────────────────────────────────────────────────
-function ReviewSlider() {
+function ReviewSlider({ reviewCount }: { reviewCount: number }) {
   const trackRef = useRef<HTMLDivElement>(null);
   const animRef  = useRef<number>(0);
   const posRef   = useRef<number>(0);
@@ -79,7 +79,7 @@ function ReviewSlider() {
         <div className="text-center">
           <div className="text-5xl font-black text-gray-900 leading-none">{avg}</div>
           <StarRow rating={5} size={16} />
-          <div className="text-xs text-gray-500 mt-1">{REVIEWS.length} reviews</div>
+          <div className="text-xs text-gray-500 mt-1">{reviewCount.toLocaleString('en-IN')} reviews</div>
         </div>
         <div className="flex-1 min-w-[180px] space-y-1.5">
           {[5,4,3,2,1].map((star, i) => {
@@ -476,7 +476,7 @@ export default function ProductDetails() {
               </div>
 
               {/* ── Review Slider ── */}
-              <ReviewSlider />
+              <ReviewSlider reviewCount={6000 + (product.id * 137) % 4000} />
 
               {/* ── Suggested Products (ALL products except current) ── */}
               <SuggestedProducts
