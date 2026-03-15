@@ -1,5 +1,6 @@
 import { Navbar } from "@/components/layout/navbar";
 import { CartDrawer } from "@/components/layout/cart-drawer";
+import { BottomNav } from "@/components/layout/bottom-nav";
 import { useGetCart } from "@workspace/api-client-react";
 import { useAppUpdateCartItem, useAppRemoveFromCart } from "@/hooks/use-ecommerce";
 import { getAuthHeaders, formatCurrency } from "@/lib/utils";
@@ -19,7 +20,7 @@ export default function CartPage() {
       <Navbar />
       <CartDrawer />
 
-      <main className="flex-1 max-w-6xl mx-auto w-full px-4 py-6">
+      <main className="flex-1 max-w-6xl mx-auto w-full px-4 py-6 pb-24 sm:pb-6">
         <h1 className="text-xl font-bold text-gray-800 mb-4 flex items-center gap-2">
           <ShoppingBag className="w-5 h-5 text-[#006B3F]" /> Shopping Cart
         </h1>
@@ -104,6 +105,7 @@ export default function CartPage() {
         )}
       </main>
       <Footer />
+      <BottomNav />
     </div>
   );
 }

@@ -336,22 +336,6 @@ export default function Home() {
           </div>
         </div>
 
-        <div className="bg-white rounded-lg shadow-sm mb-4 px-4 py-4 grid grid-cols-2 sm:grid-cols-4 gap-4">
-          {[
-            { icon: <Truck className="w-6 h-6 text-[#006B3F]" />, label: "Free Delivery", sub: "On all orders" },
-            { icon: "🛡️", label: "COD Available", sub: "Pay on delivery" },
-            { icon: "🔄", label: "Easy Returns", sub: "7-day policy" },
-            { icon: "📞", label: "24/7 Support", sub: "Always here" },
-          ].map(b => (
-            <div key={b.label} className="flex items-center gap-3">
-              {typeof b.icon === 'string' ? <span className="text-2xl">{b.icon}</span> : b.icon}
-              <div>
-                <div className="text-sm font-bold text-gray-800">{b.label}</div>
-                <div className="text-xs text-gray-500">{b.sub}</div>
-              </div>
-            </div>
-          ))}
-        </div>
       </main>
       <Footer />
     </div>
