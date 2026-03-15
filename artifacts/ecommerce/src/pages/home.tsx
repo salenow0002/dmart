@@ -169,14 +169,14 @@ export default function Home() {
 
         {featuredProducts.length > 0 && (
           <div className="mb-4">
-            <div className="bg-[#006B3F] rounded-t-lg px-4 py-3 flex items-center justify-between">
-              <div className="flex items-center gap-3">
-                <Zap className="w-5 h-5 text-[#F7941D] fill-[#F7941D]" />
-                <h2 className="text-white font-bold text-lg">Flash Sale</h2>
+            <div className="bg-[#006B3F] rounded-t-lg px-3 py-2.5 flex items-center justify-between gap-2">
+              <div className="flex items-center gap-1.5 min-w-0">
+                <Zap className="w-4 h-4 text-[#F7941D] fill-[#F7941D] shrink-0" />
+                <h2 className="text-white font-bold text-sm sm:text-lg whitespace-nowrap">Flash Sale</h2>
                 <FlashSaleTimer />
               </div>
-              <Link href="/products" className="text-[#F7941D] text-sm font-bold flex items-center gap-1 hover:underline">
-                View All <ArrowRight className="w-4 h-4" />
+              <Link href="/products" className="text-[#F7941D] text-xs sm:text-sm font-bold flex items-center gap-0.5 hover:underline shrink-0 whitespace-nowrap">
+                View All <ArrowRight className="w-3.5 h-3.5" />
               </Link>
             </div>
             <div className="bg-white rounded-b-lg p-4 shadow-sm overflow-x-auto">

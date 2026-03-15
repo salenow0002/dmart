@@ -8,11 +8,11 @@ import { useSettingsStore } from "@/store/use-settings-store";
 
 function DmartLogo() {
   return (
-    <div className="bg-white rounded-md px-2 py-1 flex items-center justify-center" style={{ minWidth: 90 }}>
+    <div className="bg-white rounded-md px-1.5 py-1 flex items-center justify-center shrink-0" style={{ minWidth: 70 }}>
       <img
         src={`${import.meta.env.BASE_URL}images/dmart-logo.avif`}
         alt="DMart Ready"
-        className="h-10 w-auto object-contain"
+        className="h-8 sm:h-10 w-auto object-contain"
       />
     </div>
   );
@@ -71,7 +71,7 @@ export function Navbar({ onSearch, searchValue = "" }: NavbarProps) {
               </div>
             </form>
 
-            <div className="flex items-center gap-1 sm:gap-3 shrink-0">
+            <div className="flex items-center gap-0.5 sm:gap-3 shrink-0">
               <Link href="/login" className="hidden md:flex flex-col items-center text-white hover:text-green-200 transition-colors px-2 py-1 rounded hover:bg-green-800/40 cursor-pointer">
                 <User className="w-5 h-5" />
                 <span className="text-[10px] mt-0.5">Login</span>
@@ -88,29 +88,25 @@ export function Navbar({ onSearch, searchValue = "" }: NavbarProps) {
               </Link>
 
               <button onClick={toggleCart}
-                className="relative flex flex-col items-center text-white hover:text-green-200 transition-colors px-2 py-1 rounded hover:bg-green-800/40">
+                className="relative flex flex-col items-center text-white hover:text-green-200 transition-colors px-1.5 sm:px-2 py-1 rounded hover:bg-green-800/40">
                 <ShoppingBag className="w-5 h-5" />
                 <span className="hidden sm:block text-[10px] mt-0.5">Cart</span>
                 {cart && cart.itemCount > 0 && (
-                  <span className="absolute -top-1 -right-1 bg-[#F7941D] text-white text-[9px] font-bold w-4 h-4 rounded-full flex items-center justify-center">
+                  <span className="absolute -top-1 -right-0.5 bg-[#F7941D] text-white text-[9px] font-bold w-4 h-4 rounded-full flex items-center justify-center">
                     {cart.itemCount > 9 ? '9+' : cart.itemCount}
                   </span>
                 )}
               </button>
 
-              <Link href="/wishlist" className="relative flex flex-col items-center text-white hover:text-green-200 transition-colors px-2 py-1 rounded hover:bg-green-800/40">
+              <Link href="/wishlist" className="relative flex flex-col items-center text-white hover:text-green-200 transition-colors px-1.5 sm:px-2 py-1 rounded hover:bg-green-800/40">
                 <Heart className="w-5 h-5" />
                 <span className="hidden sm:block text-[10px] mt-0.5">Wishlist</span>
                 {wishlist.length > 0 && (
-                  <span className="absolute -top-1 -right-1 bg-[#F7941D] text-white text-[9px] font-bold w-4 h-4 rounded-full flex items-center justify-center">
+                  <span className="absolute -top-1 -right-0.5 bg-[#F7941D] text-white text-[9px] font-bold w-4 h-4 rounded-full flex items-center justify-center">
                     {wishlist.length}
                   </span>
                 )}
               </Link>
-
-              <button className="sm:hidden text-white p-1" onClick={() => setMobileMenuOpen(!mobileMenuOpen)}>
-                {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-              </button>
             </div>
           </div>
 

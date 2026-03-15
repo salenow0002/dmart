@@ -276,18 +276,18 @@ export default function ProductDetails() {
 
       {/* Mobile sticky CTA bar */}
       {product && (
-        <div className="md:hidden fixed bottom-0 left-0 right-0 z-50 bg-white border-t border-gray-200 shadow-[0_-2px_8px_rgba(0,0,0,0.1)] px-3 py-2 flex gap-2">
+        <div className="md:hidden fixed bottom-0 left-0 right-0 z-50 bg-white border-t border-gray-200 shadow-[0_-2px_8px_rgba(0,0,0,0.1)] px-2 py-2 flex gap-1.5 items-center">
           <div className="flex items-center border border-gray-300 rounded shrink-0">
-            <button onClick={() => setQuantity(Math.max(1, quantity - 1))} className="px-3 py-2.5 hover:text-[#006B3F] text-gray-600"><Minus className="w-4 h-4" /></button>
-            <span className="w-8 text-center font-bold text-sm text-gray-800">{quantity}</span>
-            <button onClick={() => setQuantity(Math.min(product.stock, quantity + 1))} className="px-3 py-2.5 hover:text-[#006B3F] text-gray-600"><Plus className="w-4 h-4" /></button>
+            <button onClick={() => setQuantity(Math.max(1, quantity - 1))} className="px-2 py-2 hover:text-[#006B3F] text-gray-600"><Minus className="w-3.5 h-3.5" /></button>
+            <span className="w-6 text-center font-bold text-sm text-gray-800">{quantity}</span>
+            <button onClick={() => setQuantity(Math.min(product.stock, quantity + 1))} className="px-2 py-2 hover:text-[#006B3F] text-gray-600"><Plus className="w-3.5 h-3.5" /></button>
           </div>
           <button onClick={handleAddToCart} disabled={addToCart.isPending || product.stock === 0}
-            className="flex-1 py-2.5 bg-[#F7941D] hover:bg-[#e8870f] text-white font-bold rounded text-sm flex items-center justify-center gap-1.5 disabled:opacity-50">
-            <ShoppingCart className="w-4 h-4" /> ADD TO CART
+            className="flex-1 py-2.5 bg-[#F7941D] hover:bg-[#e8870f] text-white font-bold rounded text-xs flex items-center justify-center gap-1 disabled:opacity-50 whitespace-nowrap">
+            <ShoppingCart className="w-3.5 h-3.5 shrink-0" /> ADD TO CART
           </button>
           <button onClick={handleBuyNow} disabled={addToCart.isPending || product.stock === 0}
-            className="flex-1 py-2.5 bg-[#E85D04] hover:bg-orange-600 text-white font-bold rounded text-sm disabled:opacity-50">
+            className="flex-1 py-2.5 bg-[#E85D04] hover:bg-orange-600 text-white font-bold rounded text-xs disabled:opacity-50 whitespace-nowrap">
             BUY NOW
           </button>
         </div>
