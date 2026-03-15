@@ -6,6 +6,38 @@ import { getAuthHeaders } from "@/lib/utils";
 import { useState, useEffect } from "react";
 import { useSettingsStore } from "@/store/use-settings-store";
 
+function DmartLogo() {
+  return (
+    <div className="flex flex-col items-start select-none" style={{ lineHeight: 1 }}>
+      {/* D▲Mart™ row */}
+      <div className="flex items-center gap-0" style={{ fontFamily: 'Arial Black, Arial, sans-serif' }}>
+        <span style={{ color: '#fff', fontSize: 26, fontWeight: 900, letterSpacing: -1 }}>D</span>
+        {/* Tree / Triangle symbol */}
+        <svg width="18" height="22" viewBox="0 0 18 22" fill="none" xmlns="http://www.w3.org/2000/svg" style={{ margin: '0 1px' }}>
+          <polygon points="9,1 17,14 1,14" fill="#fff" />
+          <polygon points="9,7 15,18 3,18" fill="#006B3F" />
+          <rect x="7" y="14" width="4" height="7" fill="#fff" />
+        </svg>
+        <span style={{ color: '#fff', fontSize: 26, fontWeight: 900, letterSpacing: -1 }}>Mart</span>
+        <sup style={{ color: '#fff', fontSize: 9, fontWeight: 700, marginTop: -10, marginLeft: 1 }}>™</sup>
+      </div>
+      {/* ready row */}
+      <div style={{ position: 'relative', marginTop: 1 }}>
+        <span style={{
+          color: '#F7941D',
+          fontSize: 13,
+          fontWeight: 700,
+          fontStyle: 'italic',
+          letterSpacing: 0.5,
+          fontFamily: 'Arial, sans-serif',
+          borderBottom: '2.5px solid #F7941D',
+          paddingBottom: 1,
+        }}>ready</span>
+      </div>
+    </div>
+  );
+}
+
 interface NavbarProps {
   onSearch?: (q: string) => void;
   searchValue?: string;
@@ -42,13 +74,8 @@ export function Navbar({ onSearch, searchValue = "" }: NavbarProps) {
       <header className="sticky top-0 z-50 w-full shadow-md bg-[#006B3F]">
         <div className="max-w-7xl mx-auto px-3 sm:px-6">
           <div className="flex items-center gap-3 h-14 sm:h-16">
-            <Link href="/" className="flex items-center gap-1.5 shrink-0 hover:opacity-90 transition-opacity">
-              <img src={`${import.meta.env.BASE_URL}images/logo.png`} alt="Logo" className="w-9 h-9 rounded"
-                onError={(e) => { (e.target as HTMLImageElement).style.display = 'none'; }} />
-              <div className="hidden sm:block">
-                <span className="text-white font-bold text-lg leading-none">{getSetting("storeName", "DMart Sale")}</span>
-                <span className="block text-[10px] text-green-200 italic leading-none">Best Deals Online</span>
-              </div>
+            <Link href="/" className="shrink-0 hover:opacity-90 transition-opacity">
+              <DmartLogo />
             </Link>
 
             <form onSubmit={handleSearch} className="flex-1 max-w-2xl mx-2">
