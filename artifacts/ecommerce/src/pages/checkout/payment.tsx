@@ -188,34 +188,42 @@ export default function PaymentPage() {
           </div>
         )}
 
-        {/* Trusted payment badges */}
+        {/* Trusted payment badges — animated marquee */}
+        <style>{`
+          @keyframes marquee-pay {
+            0%   { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+          }
+          .marquee-pay { animation: marquee-pay 14s linear infinite; }
+          .marquee-pay:hover { animation-play-state: paused; }
+        `}</style>
         <div className="bg-white rounded-lg border border-gray-200 px-3 py-2.5 mt-1">
-          <p className="text-[10px] font-bold text-gray-500 uppercase tracking-wide mb-2 flex items-center gap-1.5">
-            🔒 100% Safe & Trusted Payments
+          <p className="text-[10px] font-bold text-gray-500 uppercase tracking-wide mb-2.5 flex items-center gap-1">
+            🔒 Secured Payments Accepted
           </p>
-          <div className="flex flex-wrap gap-2 items-center">
-            {[
-              { name: "PhonePe",   logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/7/71/PhonePe_Logo.png/200px-PhonePe_Logo.png",                        bg: "bg-purple-50",  border: "border-purple-100" },
-              { name: "GPay",      logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f2/Google_Pay_Logo.svg/200px-Google_Pay_Logo.svg.png",               bg: "bg-blue-50",    border: "border-blue-100" },
-              { name: "Paytm",     logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/2/24/Paytm_Logo_%28standalone%29.svg/200px-Paytm_Logo_%28standalone%29.svg.png", bg: "bg-sky-50",   border: "border-sky-100" },
-              { name: "UPI",       logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e1/UPI-Logo-vector.svg/200px-UPI-Logo-vector.svg.png",               bg: "bg-orange-50",  border: "border-orange-100" },
-              { name: "RuPay",     logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/RuPay.svg/200px-RuPay.svg.png",                                  bg: "bg-green-50",   border: "border-green-100" },
-              { name: "Visa",      logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/Visa_Inc._logo.svg/200px-Visa_Inc._logo.svg.png",                 bg: "bg-indigo-50",  border: "border-indigo-100" },
-              { name: "Mastercard",logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2a/Mastercard-logo.svg/200px-Mastercard-logo.svg.png",              bg: "bg-red-50",     border: "border-red-100" },
-              { name: "BHIM",      logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/9/97/BHIM_logo.svg/200px-BHIM_logo.svg.png",                          bg: "bg-blue-50",    border: "border-blue-100" },
-            ].map(p => (
-              <div key={p.name} className={`flex items-center gap-1 px-2 py-1 rounded border ${p.bg} ${p.border}`}>
-                <img
-                  src={p.logo}
-                  alt={p.name}
-                  className="h-4 w-auto object-contain"
-                  onError={(e) => { (e.target as HTMLImageElement).style.display = "none"; }}
-                />
-                <span className="text-[10px] font-semibold text-gray-600">{p.name}</span>
-              </div>
-            ))}
+          <div className="overflow-hidden w-full">
+            <div className="marquee-pay flex gap-3 w-max">
+              {/* Render twice so it loops seamlessly */}
+              {[...Array(2)].flatMap(() => [
+                { name: "PhonePe",    emoji: "📱", color: "#5f259f", bg: "#f3eaff", border: "#d9b8ff" },
+                { name: "Google Pay", emoji: "🅖",  color: "#1a73e8", bg: "#e8f0fe", border: "#aecbfa" },
+                { name: "Paytm",      emoji: "💳", color: "#00b9f1", bg: "#e0f7fd", border: "#90e0f7" },
+                { name: "UPI",        emoji: "⚡", color: "#e87722", bg: "#fff3e0", border: "#ffcc80" },
+                { name: "RuPay",      emoji: "🇮🇳", color: "#138808", bg: "#e6f4ea", border: "#a8d5a2" },
+                { name: "Visa",       emoji: "💠", color: "#1a1f71", bg: "#eef0fb", border: "#b0b8f0" },
+              ]).map((p, i) => (
+                <div
+                  key={i}
+                  className="flex flex-col items-center justify-center gap-1 rounded-xl border shrink-0"
+                  style={{ width: 70, height: 56, background: p.bg, borderColor: p.border }}
+                >
+                  <span className="text-lg leading-none">{p.emoji}</span>
+                  <span className="text-[9px] font-bold leading-none text-center" style={{ color: p.color }}>{p.name}</span>
+                </div>
+              ))}
+            </div>
           </div>
-          <p className="text-[10px] text-gray-400 mt-2">🛡️ All transactions are encrypted & 100% secure</p>
+          <p className="text-[10px] text-gray-400 mt-2">🛡️ All transactions are encrypted &amp; 100% secure</p>
         </div>
 
       </main>

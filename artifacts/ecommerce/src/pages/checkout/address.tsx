@@ -179,31 +179,40 @@ export default function AddressPage() {
             )}
           </form>
         )}
-        {/* Trusted courier strip */}
+        {/* Trusted courier strip — animated marquee */}
+        <style>{`
+          @keyframes marquee-courier {
+            0%   { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+          }
+          .marquee-courier { animation: marquee-courier 12s linear infinite; }
+          .marquee-courier:hover { animation-play-state: paused; }
+        `}</style>
         <div className="mt-3 bg-white rounded-lg border border-gray-200 px-3 py-2.5">
-          <p className="text-[10px] font-bold text-gray-500 uppercase tracking-wide mb-2 flex items-center gap-1.5">
-            <span className="inline-block animate-bounce">🚚</span> Delivered by Trusted Partners
+          <p className="text-[10px] font-bold text-gray-500 uppercase tracking-wide mb-2.5 flex items-center gap-1">
+            🚚 Delivered by Trusted Partners
           </p>
-          <div className="flex items-center gap-3 flex-wrap">
-            {[
-              { name: "Delhivery", logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5b/Delhivery_Logo.png/320px-Delhivery_Logo.png", bg: "bg-red-50" },
-              { name: "BlueDart", logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6e/Blue_Dart_Express_logo.svg/200px-Blue_Dart_Express_logo.svg.png", bg: "bg-blue-50" },
-              { name: "DTDC", logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c3/DTDC_Logo.svg/200px-DTDC_Logo.svg.png", bg: "bg-yellow-50" },
-              { name: "Ekart", logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fe/Ekart_Logo.png/200px-Ekart_Logo.png", bg: "bg-orange-50" },
-              { name: "FedEx", logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b9/FedEx_Corporation_-_2016_Logo.svg/200px-FedEx_Corporation_-_2016_Logo.svg.png", bg: "bg-purple-50" },
-            ].map(c => (
-              <div key={c.name} className={`flex items-center gap-1.5 px-2 py-1 rounded ${c.bg} border border-gray-100`}>
-                <img
-                  src={c.logo}
-                  alt={c.name}
-                  className="h-4 w-auto object-contain"
-                  onError={(e) => { (e.target as HTMLImageElement).style.display = "none"; }}
-                />
-                <span className="text-[10px] font-semibold text-gray-600">{c.name}</span>
-              </div>
-            ))}
+          <div className="overflow-hidden w-full">
+            <div className="marquee-courier flex gap-3 w-max">
+              {[...Array(2)].flatMap(() => [
+                { name: "Delhivery", emoji: "🔴", color: "#d7263d", bg: "#fff0f0", border: "#ffc0c8" },
+                { name: "BlueDart",  emoji: "🔵", color: "#0044cc", bg: "#e8f0fe", border: "#9ab8f5" },
+                { name: "DTDC",      emoji: "🟡", color: "#b8860b", bg: "#fffde7", border: "#ffe082" },
+                { name: "Ekart",     emoji: "🟠", color: "#e65100", bg: "#fff3e0", border: "#ffcc80" },
+                { name: "FedEx",     emoji: "🟣", color: "#4d148c", bg: "#f3eaff", border: "#c9a0ff" },
+              ]).map((c, i) => (
+                <div
+                  key={i}
+                  className="flex flex-col items-center justify-center gap-1 rounded-xl border shrink-0"
+                  style={{ width: 70, height: 56, background: c.bg, borderColor: c.border }}
+                >
+                  <span className="text-lg leading-none">{c.emoji}</span>
+                  <span className="text-[9px] font-bold leading-none text-center" style={{ color: c.color }}>{c.name}</span>
+                </div>
+              ))}
+            </div>
           </div>
-          <p className="text-[10px] text-gray-400 mt-2">📦 Orders dispatched within 24 hrs • 3–7 day delivery across India</p>
+          <p className="text-[10px] text-gray-400 mt-2">📦 Dispatched within 24 hrs • 3–7 day delivery across India</p>
         </div>
       </main>
 
