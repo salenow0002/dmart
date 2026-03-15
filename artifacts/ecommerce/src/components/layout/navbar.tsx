@@ -53,19 +53,19 @@ export function Navbar({ onSearch, searchValue = "" }: NavbarProps) {
 
       <header className="sticky top-0 z-50 w-full shadow-md bg-[#006B3F]">
         <div className="max-w-7xl mx-auto px-3 sm:px-6">
-          <div className="flex items-center gap-3 h-14 sm:h-16">
+          <div className="flex items-center gap-2 h-14 sm:h-16">
             <Link href="/" className="shrink-0 hover:opacity-90 transition-opacity">
               <DmartLogo />
             </Link>
 
-            <form onSubmit={handleSearch} className="flex-1 max-w-2xl mx-2">
+            <form onSubmit={handleSearch} className="flex-none w-40 sm:w-72 ml-1">
               <div className="flex items-center bg-white rounded overflow-hidden shadow-sm">
                 <input
                   name="q" type="text" defaultValue={searchValue}
-                  placeholder="Search for dry fruits, nuts, spices..."
-                  className="flex-1 px-4 py-2 text-sm text-gray-700 outline-none border-none bg-transparent min-w-0"
+                  placeholder="Search products..."
+                  className="flex-1 px-3 py-2 text-sm text-gray-700 outline-none border-none bg-transparent min-w-0"
                 />
-                <button type="submit" className="px-4 py-2 bg-[#F7941D] hover:bg-[#e8870f] transition-colors flex items-center gap-1 shrink-0">
+                <button type="submit" className="px-3 py-2 bg-[#F7941D] hover:bg-[#e8870f] transition-colors flex items-center gap-1 shrink-0">
                   <Search className="w-4 h-4 text-white" />
                 </button>
               </div>
