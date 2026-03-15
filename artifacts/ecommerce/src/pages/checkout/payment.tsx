@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useLocation } from "wouter";
 import { useGetCart } from "@workspace/api-client-react";
 import { useAppCreateOrder } from "@/hooks/use-ecommerce";
@@ -6,14 +6,19 @@ import { getAuthHeaders, formatCurrency } from "@/lib/utils";
 import { Navbar } from "@/components/layout/navbar";
 import { Truck, CheckCircle2, Shield, Smartphone } from "lucide-react";
 import { CreateOrderRequestPaymentMethod } from "@workspace/api-client-react";
+import { useSettingsStore } from "@/store/use-settings-store";
+import { trackEvent } from "@/lib/tracking";
 
 export default function PaymentPage() {
   const [, setLocation] = useLocation();
   const { data: cart, isLoading } = useGetCart({ request: { headers: getAuthHeaders() } });
   const createOrder = useAppCreateOrder();
+  const { getSetting, loadSettings } = useSettingsStore();
   
   const [method, setMethod] = useState<CreateOrderRequestPaymentMethod>("cod");
   const [upiId, setUpiId] = useState("");
+
+  useEffect(() => { loadSettings(); }, []);
   
   const addressIdStr = typeof window !== 'undefined' ? sessionStorage.getItem('checkout_address_id') : null;
   const addressId = addressIdStr ? parseInt(addressIdStr) : null;
@@ -24,6 +29,8 @@ export default function PaymentPage() {
   }
 
   const handlePlaceOrder = () => {
+    const total = cart?.items?.reduce((sum: number, item: { subtotal?: number | string }) => sum + Number(item.subtotal || 0), 0) || 0;
+    trackEvent("InitiateCheckout", { value: total, currency: "INR", num_items: cart?.items?.length || 0 });
     createOrder.mutate(
       { 
         data: { 
@@ -33,6 +40,7 @@ export default function PaymentPage() {
       },
       {
         onSuccess: (order) => {
+          trackEvent("Purchase", { value: total, currency: "INR", order_id: order.id });
           setLocation(`/orders/${order.id}`);
         }
       }
@@ -55,11 +63,18 @@ export default function PaymentPage() {
       color: "bg-blue-50 border-blue-200"
     },
     { 
-      id: "credit_card", 
+      id: "other_upi", 
       label: "Other UPI Apps", 
-      icon: "💳",
+      icon: "📱",
       desc: "Paytm, BHIM, any UPI app",
       color: "bg-green-50 border-green-200"
+    },
+    { 
+      id: "credit_card", 
+      label: "Credit / Debit Card", 
+      icon: "💳",
+      desc: "Visa, Mastercard, RuPay",
+      color: "bg-indigo-50 border-indigo-200"
     },
     { 
       id: "cod", 
@@ -70,8 +85,8 @@ export default function PaymentPage() {
     },
   ];
 
-  const isUPI = method !== "cod";
-  const UPI_ADDRESS = "0792851A0198926.bqr@kotak";
+  const isUPI = method !== "cod" && method !== "credit_card";
+  const UPI_ADDRESS = getSetting("upiId", "");
 
   return (
     <div className="min-h-screen bg-muted/20">

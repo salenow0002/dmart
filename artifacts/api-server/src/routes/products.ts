@@ -1,7 +1,7 @@
 import { Router } from "express";
 import { db } from "@workspace/db";
 import { productsTable, categoriesTable } from "@workspace/db/schema";
-import { eq, like, ilike, and, sql } from "drizzle-orm";
+import { eq, ilike, and, sql } from "drizzle-orm";
 
 const router = Router();
 
@@ -20,17 +20,24 @@ router.get("/", async (req, res) => {
       .select({
         id: productsTable.id,
         name: productsTable.name,
+        slug: productsTable.slug,
         description: productsTable.description,
         price: productsTable.price,
         originalPrice: productsTable.originalPrice,
         imageUrl: productsTable.imageUrl,
+        images: productsTable.images,
+        specifications: productsTable.specifications,
         categoryId: productsTable.categoryId,
         categoryName: categoriesTable.name,
         stock: productsTable.stock,
         featured: productsTable.featured,
+        bestseller: productsTable.bestseller,
+        isActive: productsTable.isActive,
         rating: productsTable.rating,
         reviewCount: productsTable.reviewCount,
         sku: productsTable.sku,
+        tags: productsTable.tags,
+        discountPercent: productsTable.discountPercent,
         createdAt: productsTable.createdAt,
       })
       .from(productsTable)
@@ -50,7 +57,7 @@ router.get("/", async (req, res) => {
         price: Number(p.price),
         originalPrice: p.originalPrice ? Number(p.originalPrice) : undefined,
         rating: p.rating ? Number(p.rating) : 0,
-        images: p.imageUrl ? [p.imageUrl] : [],
+        images: p.images || (p.imageUrl ? [p.imageUrl] : []),
       })),
       total: Number(total[0].count),
     });
@@ -60,31 +67,41 @@ router.get("/", async (req, res) => {
   }
 });
 
-router.get("/:id", async (req, res) => {
+router.get("/:id", async (req, res): Promise<void> => {
   try {
     const id = Number(req.params.id);
     const products = await db
       .select({
         id: productsTable.id,
         name: productsTable.name,
+        slug: productsTable.slug,
         description: productsTable.description,
         price: productsTable.price,
         originalPrice: productsTable.originalPrice,
         imageUrl: productsTable.imageUrl,
+        images: productsTable.images,
+        specifications: productsTable.specifications,
         categoryId: productsTable.categoryId,
         categoryName: categoriesTable.name,
         stock: productsTable.stock,
         featured: productsTable.featured,
+        bestseller: productsTable.bestseller,
+        isActive: productsTable.isActive,
         rating: productsTable.rating,
         reviewCount: productsTable.reviewCount,
         sku: productsTable.sku,
+        tags: productsTable.tags,
+        discountPercent: productsTable.discountPercent,
         createdAt: productsTable.createdAt,
       })
       .from(productsTable)
       .leftJoin(categoriesTable, eq(productsTable.categoryId, categoriesTable.id))
       .where(eq(productsTable.id, id));
 
-    if (!products.length) return res.status(404).json({ error: "Not found" });
+    if (!products.length) {
+      res.status(404).json({ error: "Not found" });
+      return;
+    }
 
     const p = products[0];
     res.json({
@@ -92,7 +109,7 @@ router.get("/:id", async (req, res) => {
       price: Number(p.price),
       originalPrice: p.originalPrice ? Number(p.originalPrice) : undefined,
       rating: p.rating ? Number(p.rating) : 0,
-      images: p.imageUrl ? [p.imageUrl] : [],
+      images: p.images || (p.imageUrl ? [p.imageUrl] : []),
     });
   } catch (error) {
     console.error(error);

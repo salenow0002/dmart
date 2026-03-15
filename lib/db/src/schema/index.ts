@@ -3,3 +3,8 @@ export * from "./products";
 export * from "./carts";
 export * from "./addresses";
 export * from "./orders";
+export * from "./admins";
+export * from "./settings";
+export * from "./banners";
+export * from "./wishlists";
+export * from "./coupons";

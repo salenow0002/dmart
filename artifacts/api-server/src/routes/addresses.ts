@@ -5,7 +5,7 @@ import { eq, and } from "drizzle-orm";
 
 const router = Router();
 
-function getSessionId(req: any): string {
+function getSessionId(req: import("express").Request): string {
   return (req.headers["x-session-id"] as string) || "default-session";
 }
 
@@ -65,7 +65,7 @@ router.put("/:id", async (req, res) => {
       .where(and(eq(addressesTable.id, id), eq(addressesTable.sessionId, sessionId)))
       .returning();
 
-    if (!updated.length) return res.status(404).json({ error: "Not found" });
+    if (!updated.length) { res.status(404).json({ error: "Not found" }); return; }
     res.json(updated[0]);
   } catch (error) {
     console.error(error);

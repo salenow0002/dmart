@@ -5,7 +5,7 @@ import { eq, and } from "drizzle-orm";
 
 const router = Router();
 
-function getSessionId(req: any): string {
+function getSessionId(req: import("express").Request): string {
   return (req.headers["x-session-id"] as string) || "default-session";
 }
 
@@ -65,7 +65,7 @@ router.post("/", async (req, res) => {
     const { productId, quantity } = req.body;
 
     const products = await db.select().from(productsTable).where(eq(productsTable.id, productId));
-    if (!products.length) return res.status(404).json({ error: "Product not found" });
+    if (!products.length) { res.status(404).json({ error: "Product not found" }); return; }
 
     const product = products[0];
     const cart = await getOrCreateCart(sessionId);
