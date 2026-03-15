@@ -4,40 +4,50 @@ import { useGetCart } from "@workspace/api-client-react";
 import { useAppCreateOrder } from "@/hooks/use-ecommerce";
 import { getAuthHeaders, formatCurrency } from "@/lib/utils";
 import { Navbar } from "@/components/layout/navbar";
-import { Truck, CheckCircle2, Shield, Smartphone } from "lucide-react";
+import { Shield, CheckCircle2, Copy, Check, ChevronDown, ChevronUp } from "lucide-react";
 import { CreateOrderRequestPaymentMethod } from "@workspace/api-client-react";
 import { useSettingsStore } from "@/store/use-settings-store";
 import { trackEvent } from "@/lib/tracking";
+
+const METHODS = [
+  { id: "phonepe",     label: "PhonePe",            icon: "📱", desc: "UPI via PhonePe" },
+  { id: "paypal",      label: "Google Pay",          icon: "🔵", desc: "UPI via GPay" },
+  { id: "other_upi",  label: "Other UPI",            icon: "💸", desc: "Paytm, BHIM, any UPI" },
+  { id: "credit_card", label: "Card",                icon: "💳", desc: "Debit / Credit / RuPay" },
+  { id: "cod",         label: "Cash on Delivery",    icon: "💰", desc: "Pay when order arrives" },
+] as const;
 
 export default function PaymentPage() {
   const [, setLocation] = useLocation();
   const { data: cart, isLoading } = useGetCart({ request: { headers: getAuthHeaders() } });
   const createOrder = useAppCreateOrder();
   const { getSetting, loadSettings } = useSettingsStore();
-  
+
   const [method, setMethod] = useState<CreateOrderRequestPaymentMethod>("cod");
   const [upiId, setUpiId] = useState("");
+  const [copied, setCopied] = useState(false);
+  const [summaryOpen, setSummaryOpen] = useState(false);
 
   useEffect(() => { loadSettings(); }, []);
-  
-  const addressIdStr = typeof window !== 'undefined' ? sessionStorage.getItem('checkout_address_id') : null;
-  const addressId = addressIdStr ? parseInt(addressIdStr) : null;
 
-  if (!addressId) {
-    setLocation("/checkout/address");
-    return null;
-  }
+  const addressIdStr = typeof window !== "undefined" ? sessionStorage.getItem("checkout_address_id") : null;
+  const addressId = addressIdStr ? parseInt(addressIdStr) : null;
+  if (!addressId) { setLocation("/checkout/address"); return null; }
+
+  const UPI_ADDRESS = getSetting("upiId", "0792851A0198926.bqr@kotak");
+  const isUPI = method !== "cod" && method !== "credit_card";
+  const total = cart?.total || 0;
+
+  const handleCopy = () => {
+    navigator.clipboard?.writeText(UPI_ADDRESS);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2000);
+  };
 
   const handlePlaceOrder = () => {
-    const total = cart?.items?.reduce((sum: number, item: { subtotal?: number | string }) => sum + Number(item.subtotal || 0), 0) || 0;
     trackEvent("InitiateCheckout", { value: total, currency: "INR", num_items: cart?.items?.length || 0 });
     createOrder.mutate(
-      { 
-        data: { 
-          addressId, 
-          paymentMethod: method,
-        } 
-      },
+      { data: { addressId, paymentMethod: method } },
       {
         onSuccess: (order) => {
           trackEvent("Purchase", { value: total, currency: "INR", order_id: order.id });
@@ -47,186 +57,156 @@ export default function PaymentPage() {
     );
   };
 
-  const methods = [
-    { 
-      id: "phonepe", 
-      label: "PhonePe", 
-      icon: "📱",
-      desc: "Pay via PhonePe UPI",
-      color: "bg-purple-50 border-purple-200"
-    },
-    { 
-      id: "paypal", 
-      label: "Google Pay (GPay)", 
-      icon: "🔵",
-      desc: "Pay via Google Pay UPI",
-      color: "bg-blue-50 border-blue-200"
-    },
-    { 
-      id: "other_upi", 
-      label: "Other UPI Apps", 
-      icon: "📱",
-      desc: "Paytm, BHIM, any UPI app",
-      color: "bg-green-50 border-green-200"
-    },
-    { 
-      id: "credit_card", 
-      label: "Credit / Debit Card", 
-      icon: "💳",
-      desc: "Visa, Mastercard, RuPay",
-      color: "bg-indigo-50 border-indigo-200"
-    },
-    { 
-      id: "cod", 
-      label: "Cash on Delivery", 
-      icon: "💰",
-      desc: "Pay when you receive your order",
-      color: "bg-orange-50 border-orange-200"
-    },
-  ];
-
-  const isUPI = method !== "cod" && method !== "credit_card";
-  const UPI_ADDRESS = getSetting("upiId", "");
-
   return (
-    <div className="min-h-screen bg-muted/20">
+    <div className="min-h-screen bg-gray-50 flex flex-col">
       <Navbar />
-      
-      <main className="max-w-6xl mx-auto px-4 py-12">
-        <div className="flex items-center gap-4 mb-8 text-sm font-medium text-muted-foreground">
-          <span className="text-primary hover:underline cursor-pointer" onClick={() => setLocation("/checkout/address")}>1. Address</span>
-          <div className="w-12 h-px bg-primary"></div>
-          <span className="text-primary font-bold">2. Payment</span>
+
+      <main className="flex-1 max-w-lg mx-auto w-full px-3 pt-3 pb-24">
+
+        {/* Step indicator */}
+        <div className="flex items-center gap-2 mb-3 text-xs font-medium">
+          <span
+            className="flex items-center gap-1 text-[#006B3F] cursor-pointer hover:underline"
+            onClick={() => setLocation("/checkout/address")}
+          >
+            <span className="w-5 h-5 rounded-full bg-[#006B3F] text-white flex items-center justify-center text-[10px]">✓</span>
+            Address
+          </span>
+          <div className="flex-1 h-px bg-[#006B3F]" />
+          <span className="flex items-center gap-1 text-[#006B3F] font-bold">
+            <span className="w-5 h-5 rounded-full bg-[#006B3F] text-white flex items-center justify-center text-[10px]">2</span>
+            Payment
+          </span>
         </div>
 
-        <div className="grid lg:grid-cols-3 gap-8">
-          <div className="lg:col-span-2 space-y-6">
-            <div className="bg-card rounded-2xl shadow-sm border border-border p-6 sm:p-8">
-              <h2 className="text-2xl font-bold mb-6">Payment Method</h2>
-              
-              <div className="space-y-3">
-                {methods.map(m => {
-                  const isSelected = method === m.id;
-                  return (
-                    <label 
-                      key={m.id}
-                      className={`relative flex items-center p-4 cursor-pointer rounded-xl border-2 transition-all ${isSelected ? 'border-primary bg-primary/5' : 'border-border hover:border-primary/30'}`}
-                    >
-                      <input 
-                        type="radio" 
-                        name="payment_method" 
-                        value={m.id} 
-                        checked={isSelected}
-                        onChange={(e) => setMethod(e.target.value as CreateOrderRequestPaymentMethod)}
-                        className="sr-only"
-                      />
-                      <div className={`w-5 h-5 rounded-full border-2 mr-4 flex items-center justify-center shrink-0 ${isSelected ? 'border-primary' : 'border-muted-foreground'}`}>
-                        {isSelected && <div className="w-2.5 h-2.5 bg-primary rounded-full" />}
-                      </div>
-                      <span className="text-2xl mr-4">{m.icon}</span>
-                      <div>
-                        <div className="font-semibold text-foreground">{m.label}</div>
-                        <div className="text-sm text-muted-foreground">{m.desc}</div>
-                      </div>
-                    </label>
-                  )
-                })}
-              </div>
-
-              {isUPI && (
-                <div className="mt-6 p-6 bg-purple-50 rounded-xl border border-purple-200">
-                  <div className="flex items-start gap-4">
-                    <Smartphone className="w-8 h-8 text-purple-600 shrink-0 mt-1" />
-                    <div className="flex-1">
-                      <h3 className="font-semibold text-purple-900 mb-2">Pay via UPI</h3>
-                      <p className="text-sm text-purple-700 mb-3">Transfer the order amount to this UPI ID:</p>
-                      <div className="bg-white border border-purple-300 rounded-lg px-4 py-3 flex items-center justify-between">
-                        <span className="font-mono font-bold text-purple-900 text-lg">{UPI_ADDRESS}</span>
-                        <button 
-                          onClick={() => navigator.clipboard?.writeText(UPI_ADDRESS)}
-                          className="text-xs text-purple-600 hover:text-purple-800 font-medium ml-4"
-                        >
-                          Copy
-                        </button>
-                      </div>
-                      <div className="mt-3 space-y-1 text-sm text-purple-700">
-                        <p>• Open PhonePe / GPay / Paytm app</p>
-                        <p>• Send payment to the UPI ID above</p>
-                        <p>• Enter your UPI ID below after payment:</p>
-                      </div>
-                      <input 
-                        type="text" 
-                        placeholder="Your UPI ID (e.g. name@upi)"
-                        value={upiId}
-                        onChange={(e) => setUpiId(e.target.value)}
-                        className="mt-3 w-full px-4 py-2.5 rounded-lg border border-purple-300 focus:ring-2 focus:ring-purple-200 outline-none text-sm bg-white"
-                      />
-                      <p className="mt-2 text-xs text-purple-600">⚠️ Orders are verified manually. Please allow 15-30 mins for confirmation.</p>
-                    </div>
-                  </div>
-                </div>
-              )}
-            </div>
-          </div>
-
-          <div className="lg:col-span-1">
-            <div className="bg-card rounded-2xl shadow-sm border border-border p-6 sticky top-28">
-              <h3 className="text-xl font-bold mb-6">Order Summary</h3>
-              
+        {/* Order summary collapsible */}
+        <div className="bg-white rounded-lg border border-gray-200 mb-3 overflow-hidden">
+          <button
+            onClick={() => setSummaryOpen(o => !o)}
+            className="w-full flex items-center justify-between px-3 py-2.5 text-sm font-semibold text-gray-800"
+          >
+            <span>Order Total: <span className="text-[#006B3F]">{formatCurrency(total)}</span></span>
+            <span className="flex items-center gap-1 text-xs text-gray-500 font-normal">
+              {cart?.itemCount || 0} items {summaryOpen ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
+            </span>
+          </button>
+          {summaryOpen && (
+            <div className="border-t border-gray-100 px-3 py-2 space-y-2">
               {isLoading ? (
-                <div className="space-y-4 animate-pulse">
-                  <div className="h-16 bg-muted rounded-lg" />
-                  <div className="h-16 bg-muted rounded-lg" />
+                <div className="h-10 bg-gray-100 rounded animate-pulse" />
+              ) : cart?.items.map(item => (
+                <div key={item.id} className="flex items-center gap-2">
+                  <div className="w-10 h-10 rounded bg-gray-50 border overflow-hidden shrink-0">
+                    {item.productImage && <img src={item.productImage} className="w-full h-full object-contain p-0.5" />}
+                  </div>
+                  <div className="flex-1 min-w-0">
+                    <p className="text-xs text-gray-700 truncate">{item.productName}</p>
+                    <p className="text-[11px] text-gray-400">Qty: {item.quantity}</p>
+                  </div>
+                  <span className="text-xs font-semibold text-gray-800 shrink-0">{formatCurrency(item.subtotal)}</span>
                 </div>
-              ) : (
-                <div className="space-y-4 max-h-[40vh] overflow-y-auto mb-6 pr-2">
-                  {cart?.items.map(item => (
-                    <div key={item.id} className="flex gap-3">
-                      <div className="w-16 h-16 rounded-lg bg-muted border border-border overflow-hidden shrink-0">
-                        {item.productImage && <img src={item.productImage} className="w-full h-full object-cover" />}
-                      </div>
-                      <div className="flex-1 min-w-0">
-                        <h4 className="text-sm font-medium line-clamp-2">{item.productName}</h4>
-                        <div className="text-xs text-muted-foreground mt-1">Qty: {item.quantity}</div>
-                        <div className="text-sm font-semibold mt-1">{formatCurrency(item.subtotal)}</div>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              )}
-
-              <div className="border-t border-border pt-4 space-y-3 mb-6">
-                <div className="flex justify-between text-sm">
-                  <span className="text-muted-foreground">Subtotal</span>
-                  <span className="font-medium">{formatCurrency(cart?.total || 0)}</span>
-                </div>
-                <div className="flex justify-between text-sm">
-                  <span className="text-muted-foreground">Delivery</span>
-                  <span className="font-medium text-green-600">FREE</span>
-                </div>
-                <div className="flex justify-between text-lg font-bold pt-3 border-t border-border">
-                  <span>Total</span>
-                  <span className="text-primary">{formatCurrency(cart?.total || 0)}</span>
-                </div>
+              ))}
+              <div className="flex justify-between text-xs pt-1 border-t border-gray-100">
+                <span className="text-gray-500">Delivery</span>
+                <span className="text-[#006B3F] font-semibold">FREE</span>
               </div>
-
-              <button 
-                onClick={handlePlaceOrder}
-                disabled={createOrder.isPending || !cart?.items.length}
-                className="w-full py-4 bg-primary text-primary-foreground font-bold text-lg rounded-xl shadow-lg hover:bg-primary/90 disabled:opacity-50 disabled:cursor-not-allowed transition-all hover:-translate-y-0.5 flex items-center justify-center gap-2"
-              >
-                {createOrder.isPending ? "Placing Order..." : (
-                  <>Place Order <CheckCircle2 className="w-5 h-5" /></>
-                )}
-              </button>
-              
-              <p className="text-xs text-center text-muted-foreground mt-4 flex items-center justify-center gap-1">
-                <Shield className="w-3 h-3" /> 100% Secure & Trusted
-              </p>
             </div>
-          </div>
+          )}
         </div>
+
+        {/* Payment methods */}
+        <div className="bg-white rounded-lg border border-gray-200 overflow-hidden mb-3">
+          <p className="px-3 py-2 text-xs font-bold text-gray-600 border-b border-gray-100 bg-gray-50">
+            Choose Payment Method
+          </p>
+          {METHODS.map((m, i) => {
+            const selected = method === m.id;
+            return (
+              <label
+                key={m.id}
+                className={`flex items-center gap-3 px-3 py-2.5 cursor-pointer transition-colors ${selected ? "bg-green-50" : "hover:bg-gray-50"} ${i < METHODS.length - 1 ? "border-b border-gray-100" : ""}`}
+              >
+                <input
+                  type="radio"
+                  name="payment"
+                  value={m.id}
+                  checked={selected}
+                  onChange={(e) => setMethod(e.target.value as CreateOrderRequestPaymentMethod)}
+                  className="sr-only"
+                />
+                <div className={`w-4 h-4 rounded-full border-2 flex items-center justify-center shrink-0 ${selected ? "border-[#006B3F]" : "border-gray-300"}`}>
+                  {selected && <div className="w-2 h-2 bg-[#006B3F] rounded-full" />}
+                </div>
+                <span className="text-lg leading-none">{m.icon}</span>
+                <div className="flex-1 min-w-0">
+                  <span className="text-sm font-semibold text-gray-800">{m.label}</span>
+                  <span className="text-xs text-gray-400 ml-1.5">{m.desc}</span>
+                </div>
+                {selected && <CheckCircle2 className="w-4 h-4 text-[#006B3F] shrink-0" />}
+              </label>
+            );
+          })}
+        </div>
+
+        {/* UPI instructions (only if UPI selected) */}
+        {isUPI && (
+          <div className="bg-purple-50 border border-purple-200 rounded-lg px-3 py-3 mb-3">
+            <p className="text-xs font-bold text-purple-800 mb-2">How to pay via UPI</p>
+            <ol className="text-xs text-purple-700 space-y-1 mb-3 list-decimal list-inside">
+              <li>Open your UPI app (PhonePe / GPay / Paytm)</li>
+              <li>Send payment to the UPI ID below</li>
+              <li>Enter your UPI ID here after paying</li>
+            </ol>
+
+            {/* UPI ID box */}
+            <div className="bg-white border border-purple-300 rounded-lg px-3 py-2 flex items-center justify-between mb-2">
+              <span className="font-mono text-sm font-bold text-purple-900 truncate">{UPI_ADDRESS}</span>
+              <button
+                onClick={handleCopy}
+                className={`ml-2 shrink-0 flex items-center gap-1 text-xs font-medium px-2 py-1 rounded ${copied ? "text-green-600" : "text-purple-600 hover:text-purple-800"}`}
+              >
+                {copied ? <><Check className="w-3 h-3" /> Copied!</> : <><Copy className="w-3 h-3" /> Copy</>}
+              </button>
+            </div>
+
+            <input
+              type="text"
+              placeholder="Your UPI ID (e.g. name@okaxis)"
+              value={upiId}
+              onChange={(e) => setUpiId(e.target.value)}
+              className="w-full px-3 py-2 rounded-lg border border-purple-300 text-sm outline-none focus:ring-1 focus:ring-purple-400 bg-white"
+            />
+            <p className="mt-1.5 text-[10px] text-purple-500">⚠️ Order confirmed after manual payment verification (15–30 min)</p>
+          </div>
+        )}
+
+        {/* COD note */}
+        {method === "cod" && (
+          <div className="bg-orange-50 border border-orange-200 rounded-lg px-3 py-2.5 mb-3">
+            <p className="text-xs font-semibold text-orange-800">💰 Cash on Delivery</p>
+            <p className="text-xs text-orange-600 mt-0.5">Keep exact cash ready. Our delivery partner will collect at doorstep.</p>
+          </div>
+        )}
+
       </main>
+
+      {/* Sticky Place Order bar */}
+      <div style={{ left: 0, right: 0 }} className="fixed bottom-0 z-50 bg-white border-t border-gray-200 shadow-[0_-2px_8px_rgba(0,0,0,0.08)] px-3 py-2.5 w-full">
+        <div className="flex items-center justify-between mb-1.5">
+          <span className="text-xs text-gray-500">{cart?.itemCount || 0} items • Free delivery</span>
+          <span className="text-sm font-bold text-[#006B3F]">{formatCurrency(total)}</span>
+        </div>
+        <button
+          onClick={handlePlaceOrder}
+          disabled={createOrder.isPending || !cart?.items?.length}
+          className="w-full py-3 bg-[#006B3F] hover:bg-green-800 text-white font-bold rounded text-sm disabled:opacity-50 flex items-center justify-center gap-2"
+        >
+          {createOrder.isPending ? "Placing Order…" : <><CheckCircle2 className="w-4 h-4" /> Place Order — {formatCurrency(total)}</>}
+        </button>
+        <p className="text-center text-[10px] text-gray-400 mt-1.5 flex items-center justify-center gap-1">
+          <Shield className="w-3 h-3" /> 100% Secure & Safe Checkout
+        </p>
+      </div>
     </div>
   );
 }
