@@ -237,6 +237,10 @@ export default function ProductDetails() {
   const [specsOpen, setSpecsOpen] = useState(true);
 
   useEffect(() => {
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+  }, [id]);
+
+  useEffect(() => {
     if (product) {
       trackEvent("ViewContent", { content_name: product.name, content_ids: [product.id], value: Number(product.price), currency: "INR" });
     }

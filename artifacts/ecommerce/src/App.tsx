@@ -75,6 +75,7 @@ function AppBootstrap() {
   useEffect(() => {
     if (location !== prevLocation.current) {
       prevLocation.current = location;
+      window.scrollTo(0, 0);
       if (window.fbq) window.fbq("track", "PageView");
       if (window.gtag) window.gtag("event", "page_view", { page_path: location });
     }
