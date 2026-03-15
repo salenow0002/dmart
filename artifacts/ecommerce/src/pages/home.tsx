@@ -173,18 +173,23 @@ export default function Home() {
         {featuredProducts.length > 0 && (
           <div className="mb-4">
             <style>{`
-              @keyframes fire-bounce { 0%,100%{transform:translateY(0) scale(1)} 40%{transform:translateY(-3px) scale(1.15)} 70%{transform:translateY(1px) scale(0.95)} }
               @keyframes zap-glow { 0%,100%{filter:drop-shadow(0 0 2px #F7941D)} 50%{filter:drop-shadow(0 0 8px #F7941D) drop-shadow(0 0 14px #ffb347)} }
               @keyframes badge-pulse { 0%,100%{box-shadow:0 0 0 0 rgba(247,148,29,0.5)} 50%{box-shadow:0 0 0 5px rgba(247,148,29,0)} }
-              .fire-icon { animation: fire-bounce 0.8s ease-in-out infinite; display:inline-block; }
+              @keyframes red-ping { 0%{transform:scale(1);opacity:1} 70%{transform:scale(2.2);opacity:0} 100%{transform:scale(2.2);opacity:0} }
+              @keyframes red-dot-pulse { 0%,100%{box-shadow:0 0 0 0 rgba(220,38,38,0.7)} 50%{box-shadow:0 0 0 6px rgba(220,38,38,0)} }
               .zap-icon { animation: zap-glow 1s ease-in-out infinite; }
               .flash-badge { animation: badge-pulse 1.5s ease-in-out infinite; }
+              .red-ping { animation: red-ping 1.2s cubic-bezier(0,0,0.2,1) infinite; }
+              .red-dot { animation: red-dot-pulse 1.2s ease-in-out infinite; }
             `}</style>
             <div className="bg-[#006B3F] rounded-t-lg px-3 py-2 flex items-center justify-between gap-2">
               <div className="flex items-center gap-2 min-w-0">
-                {/* Animated logo */}
-                <div className="flash-badge flex items-center gap-1 bg-[#F7941D] px-2 py-1 rounded-lg shrink-0">
-                  <span className="fire-icon text-base leading-none">🔥</span>
+                {/* Animated red live dot + zap */}
+                <div className="flash-badge flex items-center gap-1.5 bg-[#F7941D] px-2 py-1 rounded-lg shrink-0">
+                  <span className="relative flex items-center justify-center w-4 h-4">
+                    <span className="red-ping absolute inline-block w-4 h-4 rounded-full bg-red-500 opacity-75"></span>
+                    <span className="red-dot relative inline-block w-2.5 h-2.5 rounded-full bg-red-600"></span>
+                  </span>
                   <Zap className="zap-icon w-3.5 h-3.5 text-white fill-white" />
                 </div>
                 <h2 className="text-white font-black text-sm tracking-wide whitespace-nowrap uppercase">Flash Sale</h2>
