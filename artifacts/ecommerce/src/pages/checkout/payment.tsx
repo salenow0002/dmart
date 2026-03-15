@@ -233,26 +233,6 @@ export default function PaymentPage() {
           </button>
         </div>
 
-        {/* How it works info */}
-        <div className="bg-gradient-to-r from-purple-50 to-blue-50 border border-purple-100 rounded-2xl px-4 py-3 mb-3">
-          <p className="text-xs font-bold text-purple-800 mb-2 flex items-center gap-1.5">
-            ⚡ How it works
-          </p>
-          <ol className="text-xs text-purple-700 space-y-1.5 list-none">
-            <li className="flex items-start gap-2">
-              <span className="w-4 h-4 rounded-full bg-purple-200 text-purple-800 font-bold text-[9px] flex items-center justify-center shrink-0 mt-0.5">1</span>
-              Select <strong>PhonePe</strong> or <strong>Paytm</strong> above
-            </li>
-            <li className="flex items-start gap-2">
-              <span className="w-4 h-4 rounded-full bg-purple-200 text-purple-800 font-bold text-[9px] flex items-center justify-center shrink-0 mt-0.5">2</span>
-              Tap <strong>Place Order</strong> — your payment app opens automatically
-            </li>
-            <li className="flex items-start gap-2">
-              <span className="w-4 h-4 rounded-full bg-purple-200 text-purple-800 font-bold text-[9px] flex items-center justify-center shrink-0 mt-0.5">3</span>
-              Confirm the amount &amp; pay — order confirmed instantly ✅
-            </li>
-          </ol>
-        </div>
 
 
         {/* Trusted payment badges — animated marquee */}
