@@ -244,10 +244,11 @@ export default function Home() {
                       </Link>
                       <div className="p-3 flex flex-col flex-1">
                         <Link href={`/product/${product.id}`} className="text-sm text-gray-800 hover:text-[#006B3F] line-clamp-2 mb-1 font-medium">{product.name}</Link>
-                        <div className="flex items-center gap-1.5 mb-2">
+                        <div className="flex items-center gap-1.5 mb-1">
                           <span className="inline-flex items-center gap-0.5 bg-[#006B3F] text-white text-[10px] font-bold px-1.5 py-0.5 rounded">
                             {product.rating || 4.5} <Star className="w-2.5 h-2.5 fill-white" />
                           </span>
+                          <span className="text-[10px] text-gray-400">({(6000 + (product.id * 137) % 4000).toLocaleString('en-IN')})</span>
                         </div>
                         <div className="flex items-baseline gap-2 flex-wrap">
                           <span className="text-base font-bold text-gray-900">{formatCurrency(product.price)}</span>
