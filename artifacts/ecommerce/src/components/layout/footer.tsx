@@ -4,7 +4,7 @@ import { MapPin, Phone, Mail, Shield, Truck, RotateCcw, Headphones } from "lucid
 export function Footer() {
   return (
     <footer className="mt-auto">
-      <div className="bg-gray-100 py-6">
+      <div className="bg-gray-100 pt-4 pb-6">
         <div className="max-w-7xl mx-auto px-4 grid grid-cols-2 sm:grid-cols-4 gap-4">
           {[
             { icon: <Truck className="w-6 h-6 text-[#F7941D]" />, label: "Free Delivery", sub: "On orders above ₹499" },

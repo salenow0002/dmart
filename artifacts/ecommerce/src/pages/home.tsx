@@ -360,7 +360,7 @@ export default function Home() {
           </div>
         </div>
 
-        <div className="bg-[#006B3F] rounded-lg p-6 my-4">
+        <div className="bg-[#006B3F] rounded-lg p-6 mt-4 mb-0">
           <div className="flex flex-col md:flex-row items-center justify-between gap-4">
             <div className="text-center md:text-left">
               <h3 className="text-lg font-bold text-white flex items-center gap-2 justify-center md:justify-start">
