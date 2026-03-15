@@ -120,14 +120,12 @@ export default function PaymentPage() {
             onClick={() => setMethod("phonepe" as CreateOrderRequestPaymentMethod)}
             className={`w-full flex items-center gap-3 px-4 py-3.5 rounded-2xl border-2 transition-all ${method === "phonepe" ? "border-[#5f259f] bg-[#f8f2ff]" : "border-gray-200 bg-white hover:border-[#5f259f]/40"}`}
           >
-            {/* PhonePe logo — official icon */}
-            <div className="w-10 h-10 rounded-full overflow-hidden shrink-0 shadow-sm bg-[#5f259f]">
-              <img
-                src="/images/phonepe-logo.png"
-                alt="PhonePe"
-                style={{ width: "100%", height: "200%", objectFit: "cover", objectPosition: "top center" }}
-              />
-            </div>
+            {/* PhonePe logo — app icon */}
+            <img
+              src="/images/phonepe-icon.webp"
+              alt="PhonePe"
+              className="w-10 h-10 rounded-xl object-contain shrink-0"
+            />
             <span className="flex-1 text-left text-sm font-semibold text-gray-800">Pay with PhonePe</span>
             <svg className="w-5 h-5 text-gray-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
