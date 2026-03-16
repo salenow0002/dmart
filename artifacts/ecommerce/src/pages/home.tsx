@@ -8,7 +8,7 @@ import { useAppAddToCart } from "@/hooks/use-ecommerce";
 import { useUIStore } from "@/store/use-ui-store";
 import { Link } from "wouter";
 import { useState, useEffect } from "react";
-import { Heart, Star, ShoppingCart, ChevronLeft, ChevronRight, Zap, Truck, Timer, ArrowRight, Quote, Mail } from "lucide-react";
+import { Heart, Star, ShoppingCart, ChevronLeft, ChevronRight, Zap, Truck, Timer, Quote, Mail } from "lucide-react";
 import { fetchBanners } from "@/lib/settings-api";
 
 const CATEGORY_ICONS = [
@@ -231,13 +231,10 @@ export default function Home() {
         )}
 
         <div className="bg-white rounded-lg shadow-sm">
-          <div className="px-4 py-3 border-b flex items-center justify-between">
+          <div className="px-4 py-3 border-b flex items-center">
             <h2 className="text-base font-bold text-gray-800">
               {selectedCatId ? (categories.find(c => String(c.id) === selectedCatId)?.name || "Products") : "All Products"}
             </h2>
-            <Link href="/products" className="text-sm text-[#006B3F] font-semibold flex items-center gap-1 hover:underline">
-              View All <ArrowRight className="w-4 h-4" />
-            </Link>
           </div>
           <div className="p-4">
             {isLoading ? (
