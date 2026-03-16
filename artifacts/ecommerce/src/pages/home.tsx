@@ -177,8 +177,16 @@ export default function Home() {
           .flash-badge { animation: badge-pulse 1.5s ease-in-out infinite; }
           .red-ping { animation: red-ping 1.2s cubic-bezier(0,0,0.2,1) infinite; }
           .red-dot { animation: red-dot-pulse 1.2s ease-in-out infinite; }
+          @keyframes shimmer-slide { 0%{transform:translateX(-100%)} 100%{transform:translateX(250%)} }
+          .shimmer-bar { animation: shimmer-slide 2s ease-in-out infinite; }
+          @keyframes fire-flicker { 0%,100%{opacity:1;transform:scaleY(1)} 25%{opacity:0.8;transform:scaleY(1.1)} 50%{opacity:1;transform:scaleY(0.95)} 75%{opacity:0.9;transform:scaleY(1.05)} }
+          .fire-emoji { animation: fire-flicker 0.6s ease-in-out infinite; display:inline-block; }
+          @keyframes scroll-tag { 0%{transform:translateX(0)} 100%{transform:translateX(-50%)} }
+          .tag-track { animation: scroll-tag 8s linear infinite; }
         `}</style>
-        <div className="bg-[#006B3F] rounded-lg px-3 py-2.5 flex items-center gap-3 my-3">
+        <div className="bg-[#006B3F] rounded-lg px-3 py-2.5 flex items-center gap-3 my-3 overflow-hidden relative">
+          {/* shimmer sweep across the whole bar */}
+          <div className="shimmer-bar absolute inset-0 w-1/3 bg-gradient-to-r from-transparent via-white/10 to-transparent pointer-events-none" />
           <div className="flash-badge flex items-center gap-1.5 bg-[#F7941D] px-2.5 py-1.5 rounded-lg shrink-0" style={{minWidth:52}}>
             <span className="relative flex items-center justify-center w-4 h-4 shrink-0">
               <span className="red-ping absolute inline-block w-4 h-4 rounded-full bg-red-500 opacity-75"></span>
@@ -188,7 +196,14 @@ export default function Home() {
           </div>
           <h2 className="text-white font-black text-sm tracking-wide whitespace-nowrap uppercase shrink-0">Flash Sale</h2>
           <FlashSaleTimer />
-          <Link href="/products" className="ml-auto text-[#F7941D] text-sm font-bold whitespace-nowrap hover:underline shrink-0">View All →</Link>
+          {/* scrolling deal tags */}
+          <div className="ml-auto overflow-hidden shrink-0 max-w-[120px]">
+            <div className="tag-track flex gap-2 w-max">
+              {["🔥 Hot Deal","⚡ Upto 85% off","🎁 Free Gift","💥 Today Only","🔥 Hot Deal","⚡ Upto 85% off","🎁 Free Gift","💥 Today Only"].map((t,i) => (
+                <span key={i} className="text-[10px] font-bold text-[#F7941D] whitespace-nowrap bg-[#1a4a2e] px-2 py-0.5 rounded-full">{t}</span>
+              ))}
+            </div>
+          </div>
         </div>
 
         <div className="bg-white rounded-lg shadow-sm">
