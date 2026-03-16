@@ -200,7 +200,7 @@ export default function PaymentPage() {
 
           {/* PhonePe card */}
           <button
-            onClick={() => setMethod("phonepe" as CreateOrderRequestPaymentMethod)}
+            onClick={() => { navigator.vibrate?.([30]); setMethod("phonepe" as CreateOrderRequestPaymentMethod); }}
             className={`w-full flex items-center gap-3 px-4 py-3.5 rounded-2xl border-2 transition-all ${method === "phonepe" ? "border-[#5f259f] bg-[#f8f2ff]" : "border-gray-200 bg-white hover:border-[#5f259f]/40"}`}
           >
             {/* PhonePe logo — app icon */}
@@ -217,7 +217,7 @@ export default function PaymentPage() {
 
           {/* Paytm card */}
           <button
-            onClick={() => setMethod("paypal" as CreateOrderRequestPaymentMethod)}
+            onClick={() => { navigator.vibrate?.([30]); setMethod("paypal" as CreateOrderRequestPaymentMethod); }}
             className={`w-full flex items-center gap-3 px-4 py-3.5 rounded-2xl border-2 transition-all ${method === "paypal" ? "border-[#00b9f1] bg-[#f0fbff]" : "border-gray-200 bg-white hover:border-[#00b9f1]/40"}`}
           >
             {/* Paytm logo — wordmark styled */}
@@ -344,7 +344,7 @@ export default function PaymentPage() {
           <span className="text-sm font-bold text-[#006B3F]">{formatCurrency(total)}</span>
         </div>
         <button
-          onClick={handlePlaceOrder}
+          onClick={() => { navigator.vibrate?.([50, 30, 80]); handlePlaceOrder(); }}
           disabled={createOrder.isPending || !cart?.items?.length}
           className="w-full py-3 font-bold rounded text-sm disabled:opacity-50 flex items-center justify-center gap-2 text-white"
           style={{ background: method === "phonepe" ? "#5f259f" : "#00b9f1" }}
