@@ -182,22 +182,17 @@ export default function Home() {
               .red-ping { animation: red-ping 1.2s cubic-bezier(0,0,0.2,1) infinite; }
               .red-dot { animation: red-dot-pulse 1.2s ease-in-out infinite; }
             `}</style>
-            <div className="bg-[#006B3F] rounded-t-lg px-3 py-2 flex items-center justify-between gap-2">
-              <div className="flex items-center gap-2 min-w-0">
-                {/* Animated red live dot + zap */}
-                <div className="flash-badge flex items-center gap-1.5 bg-[#F7941D] px-2 py-1 rounded-lg shrink-0">
-                  <span className="relative flex items-center justify-center w-4 h-4">
-                    <span className="red-ping absolute inline-block w-4 h-4 rounded-full bg-red-500 opacity-75"></span>
-                    <span className="red-dot relative inline-block w-2.5 h-2.5 rounded-full bg-red-600"></span>
-                  </span>
-                  <Zap className="zap-icon w-3.5 h-3.5 text-white fill-white" />
-                </div>
-                <h2 className="text-white font-black text-sm tracking-wide whitespace-nowrap uppercase">Flash Sale</h2>
-                <FlashSaleTimer />
+            <div className="bg-[#006B3F] rounded-t-lg px-3 py-2.5 flex items-center gap-3">
+              {/* Animated badge — fixed size so it never shifts layout */}
+              <div className="flash-badge flex items-center gap-1.5 bg-[#F7941D] px-2.5 py-1.5 rounded-lg shrink-0" style={{minWidth:52}}>
+                <span className="relative flex items-center justify-center w-4 h-4 shrink-0">
+                  <span className="red-ping absolute inline-block w-4 h-4 rounded-full bg-red-500 opacity-75"></span>
+                  <span className="red-dot relative inline-block w-2.5 h-2.5 rounded-full bg-red-600"></span>
+                </span>
+                <Zap className="zap-icon w-3.5 h-3.5 text-white fill-white shrink-0" />
               </div>
-              <Link href="/products" className="text-[#F7941D] text-xs font-bold flex items-center gap-0.5 hover:underline shrink-0 whitespace-nowrap">
-                View All <ArrowRight className="w-3.5 h-3.5" />
-              </Link>
+              <h2 className="text-white font-black text-sm tracking-wide whitespace-nowrap uppercase shrink-0">Flash Sale</h2>
+              <FlashSaleTimer />
             </div>
             <div className="bg-white rounded-b-lg p-4 shadow-sm overflow-x-auto">
               <div className="flex gap-3" style={{ minWidth: "max-content" }}>
