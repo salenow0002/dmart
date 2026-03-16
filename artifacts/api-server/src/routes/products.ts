@@ -1,7 +1,7 @@
 import { Router } from "express";
 import { db } from "@workspace/db";
 import { productsTable, categoriesTable } from "@workspace/db/schema";
-import { eq, ilike, and, sql } from "drizzle-orm";
+import { eq, ilike, and, sql, asc } from "drizzle-orm";
 
 const router = Router();
 
@@ -38,11 +38,13 @@ router.get("/", async (req, res) => {
         sku: productsTable.sku,
         tags: productsTable.tags,
         discountPercent: productsTable.discountPercent,
+        sortOrder: productsTable.sortOrder,
         createdAt: productsTable.createdAt,
       })
       .from(productsTable)
       .leftJoin(categoriesTable, eq(productsTable.categoryId, categoriesTable.id))
       .where(where)
+      .orderBy(asc(productsTable.sortOrder), asc(productsTable.id))
       .limit(Number(limit))
       .offset(Number(offset));
 

@@ -22,6 +22,7 @@ interface AdminProduct {
   sku: string | null;
   tags: string | null;
   discountPercent: number | null;
+  sortOrder: number;
 }
 
 interface AdminCategory {
@@ -45,12 +46,14 @@ interface ProductForm {
   sku: string;
   tags: string;
   discountPercent: number | string;
+  sortOrder: number | string;
 }
 
 const EMPTY_FORM: ProductForm = {
   name: "", description: "", price: 0, originalPrice: 0, imageUrl: "",
   additionalImages: "", specifications: "", categoryId: "",
   stock: 10, featured: false, bestseller: false, isActive: true, sku: "", tags: "", discountPercent: 0,
+  sortOrder: 0,
 };
 
 function specsToString(specs: Record<string, string> | null | undefined): string {
@@ -118,7 +121,7 @@ export default function AdminProducts() {
       specifications: specsToString(p.specifications),
       categoryId: p.categoryId ? String(p.categoryId) : "", stock: p.stock,
       featured: p.featured, bestseller: p.bestseller, isActive: p.isActive, sku: p.sku || "",
-      tags: p.tags || "", discountPercent: p.discountPercent || 0,
+      tags: p.tags || "", discountPercent: p.discountPercent || 0, sortOrder: p.sortOrder ?? 0,
     });
     setModalOpen(true);
   };
@@ -143,6 +146,7 @@ export default function AdminProducts() {
       tags: form.tags || undefined,
       discountPercent: Number(form.discountPercent) || undefined,
       categoryId: form.categoryId ? Number(form.categoryId) : undefined,
+      sortOrder: Number(form.sortOrder) || 0,
     };
     if (editing) {
       await adminApi.updateProduct(editing.id, data);
@@ -187,7 +191,7 @@ export default function AdminProducts() {
             <thead className="bg-gray-50 border-b text-gray-500">
               <tr>
                 <th className="px-4 py-3 text-left font-medium">Product</th>
-                <th className="px-4 py-3 text-left font-medium">SKU</th>
+                <th className="px-4 py-3 text-left font-medium">Order #</th>
                 <th className="px-4 py-3 text-left font-medium">Category</th>
                 <th className="px-4 py-3 text-left font-medium">Price</th>
                 <th className="px-4 py-3 text-left font-medium">Stock</th>
@@ -210,7 +214,9 @@ export default function AdminProducts() {
                       <span className="font-medium text-gray-800 max-w-[200px] truncate">{p.name}</span>
                     </div>
                   </td>
-                  <td className="px-4 py-3 text-gray-500 font-mono text-xs">{p.sku || "-"}</td>
+                  <td className="px-4 py-3 text-center">
+                    <span className="inline-flex items-center justify-center w-8 h-8 rounded-full bg-[#006B3F] text-white font-bold text-xs">{p.sortOrder ?? 0}</span>
+                  </td>
                   <td className="px-4 py-3 text-gray-500">{p.categoryName || "-"}</td>
                   <td className="px-4 py-3">
                     <div className="font-medium">{formatCurrency(p.price)}</div>
@@ -314,6 +320,13 @@ export default function AdminProducts() {
                   <label className="text-sm font-medium block mb-1">Discount %</label>
                   <input type="number" value={form.discountPercent} onChange={e => setForm({ ...form, discountPercent: e.target.value })}
                     className="w-full px-3 py-2 border rounded-lg outline-none" />
+                </div>
+                <div>
+                  <label className="text-sm font-medium block mb-1">Sort Order #</label>
+                  <input type="number" min="0" value={form.sortOrder} onChange={e => setForm({ ...form, sortOrder: e.target.value })}
+                    placeholder="0 = first"
+                    className="w-full px-3 py-2 border border-[#006B3F] rounded-lg outline-none focus:ring-2 focus:ring-[#006B3F]/30" />
+                  <p className="text-[10px] text-gray-400 mt-0.5">Lower number → appears first on store</p>
                 </div>
               </div>
               <div className="flex flex-wrap gap-4">

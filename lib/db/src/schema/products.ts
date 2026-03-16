@@ -22,6 +22,7 @@ export const productsTable = pgTable("products", {
   tags: text("tags"),
   specifications: jsonb("specifications").$type<Record<string, string>>(),
   discountPercent: integer("discount_percent"),
+  sortOrder: integer("sort_order").notNull().default(0),
   createdAt: timestamp("created_at").defaultNow().notNull(),
 });
 

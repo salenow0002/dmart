@@ -167,11 +167,12 @@ router.get("/products", async (_req, res) => {
         tags: productsTable.tags,
         specifications: productsTable.specifications,
         discountPercent: productsTable.discountPercent,
+        sortOrder: productsTable.sortOrder,
         createdAt: productsTable.createdAt,
       })
       .from(productsTable)
       .leftJoin(categoriesTable, eq(productsTable.categoryId, categoriesTable.id))
-      .orderBy(desc(productsTable.createdAt));
+      .orderBy(asc(productsTable.sortOrder), asc(productsTable.id));
 
     res.json({
       products: products.map(p => ({
@@ -191,7 +192,7 @@ router.get("/products", async (_req, res) => {
 
 router.post("/products", async (req, res) => {
   try {
-    const { name, description, price, originalPrice, imageUrl, images, categoryId, stock, featured, bestseller, isActive, sku, tags, specifications, discountPercent, slug } = req.body;
+    const { name, description, price, originalPrice, imageUrl, images, categoryId, stock, featured, bestseller, isActive, sku, tags, specifications, discountPercent, slug, sortOrder } = req.body;
     const [product] = await db.insert(productsTable).values({
       name, slug: slug || name.toLowerCase().replace(/[^a-z0-9]+/g, '-'),
       description, price: price.toString(),
@@ -199,7 +200,7 @@ router.post("/products", async (req, res) => {
       imageUrl, images: images || (imageUrl ? [imageUrl] : []),
       categoryId: categoryId || null, stock: stock || 0,
       featured: featured || false, bestseller: bestseller || false, isActive: isActive !== false,
-      sku, tags, specifications, discountPercent,
+      sku, tags, specifications, discountPercent, sortOrder: sortOrder ?? 0,
     }).returning();
     res.status(201).json({ ...product, price: Number(product.price), images: product.images || (product.imageUrl ? [product.imageUrl] : []) });
   } catch (error) {
@@ -211,7 +212,7 @@ router.post("/products", async (req, res) => {
 router.put("/products/:id", async (req, res) => {
   try {
     const id = Number(req.params.id);
-    const { name, description, price, originalPrice, imageUrl, images, categoryId, stock, featured, bestseller, isActive, sku, tags, specifications, discountPercent, slug } = req.body;
+    const { name, description, price, originalPrice, imageUrl, images, categoryId, stock, featured, bestseller, isActive, sku, tags, specifications, discountPercent, slug, sortOrder } = req.body;
     const [product] = await db
       .update(productsTable)
       .set({
@@ -220,7 +221,7 @@ router.put("/products/:id", async (req, res) => {
         originalPrice: originalPrice ? originalPrice.toString() : null,
         imageUrl, images, categoryId: categoryId || null, stock,
         featured: featured || false, bestseller: bestseller || false, isActive: isActive !== false,
-        sku, tags, specifications, discountPercent,
+        sku, tags, specifications, discountPercent, sortOrder: sortOrder ?? 0,
       })
       .where(eq(productsTable.id, id))
       .returning();
