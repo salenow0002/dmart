@@ -195,15 +195,15 @@ export default function Home() {
             <Zap className="zap-icon w-3.5 h-3.5 text-white fill-white shrink-0" />
           </div>
           <h2 className="text-white font-black text-sm tracking-wide whitespace-nowrap uppercase shrink-0">Flash Sale</h2>
-          <FlashSaleTimer />
-          {/* scrolling deal tags */}
-          <div className="ml-auto overflow-hidden shrink-0 max-w-[120px]">
+          {/* scrolling deal tags — fills the middle */}
+          <div className="flex-1 overflow-hidden mx-2">
             <div className="tag-track flex gap-2 w-max">
-              {["🔥 Hot Deal","⚡ Upto 85% off","🎁 Free Gift","💥 Today Only","🔥 Hot Deal","⚡ Upto 85% off","🎁 Free Gift","💥 Today Only"].map((t,i) => (
+              {["🔥 Hot Deal","⚡ Upto 85% off","🎁 Free Gift","💥 Today Only","🌟 Limited Stock","🛒 Extra 10% off","🔥 Hot Deal","⚡ Upto 85% off","🎁 Free Gift","💥 Today Only","🌟 Limited Stock","🛒 Extra 10% off"].map((t,i) => (
                 <span key={i} className="text-[10px] font-bold text-[#F7941D] whitespace-nowrap bg-[#1a4a2e] px-2 py-0.5 rounded-full">{t}</span>
               ))}
             </div>
           </div>
+          <FlashSaleTimer />
         </div>
 
         <div className="bg-white rounded-lg shadow-sm">
