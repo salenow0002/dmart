@@ -58,8 +58,26 @@ export default function PaymentPage() {
   const [summaryOpen, setSummaryOpen] = useState(false);
   const [placedOrderId, setPlacedOrderId] = useState<number | null>(null);
   const [appOpened, setAppOpened] = useState(false);
+  const [countdown, setCountdown] = useState(15);
 
   useEffect(() => { loadSettings(); }, []);
+
+  useEffect(() => {
+    if (!appOpened || !placedOrderId) return;
+    setCountdown(15);
+    const interval = setInterval(() => {
+      setCountdown(prev => {
+        if (prev <= 1) {
+          clearInterval(interval);
+          window.history.replaceState(null, "", `/orders/${placedOrderId}`);
+          window.location.replace(`/orders/${placedOrderId}`);
+          return 0;
+        }
+        return prev - 1;
+      });
+    }, 1000);
+    return () => clearInterval(interval);
+  }, [appOpened, placedOrderId]);
 
   const addressIdStr = typeof window !== "undefined" ? sessionStorage.getItem("checkout_address_id") : null;
   const addressId = addressIdStr ? parseInt(addressIdStr) : null;
@@ -107,9 +125,26 @@ export default function PaymentPage() {
           <p className="text-sm text-gray-500 mb-1">Complete payment of</p>
           <p className="text-2xl font-black text-[#006B3F] mb-4">{formatCurrency(total)}</p>
 
-          <div className="bg-amber-50 border border-amber-200 rounded-xl px-4 py-3 mb-5 text-left">
-            <p className="text-xs font-bold text-amber-800 mb-1">⏳ After paying in the app:</p>
-            <p className="text-xs text-amber-700">Come back here and tap the button below to view your order</p>
+          {/* Countdown ring */}
+          <div className="flex flex-col items-center mb-5">
+            <div className="relative w-20 h-20">
+              <svg className="w-20 h-20 -rotate-90" viewBox="0 0 80 80">
+                <circle cx="40" cy="40" r="34" fill="none" stroke="#e5e7eb" strokeWidth="6" />
+                <circle
+                  cx="40" cy="40" r="34" fill="none"
+                  stroke="#006B3F" strokeWidth="6"
+                  strokeDasharray={`${2 * Math.PI * 34}`}
+                  strokeDashoffset={`${2 * Math.PI * 34 * (1 - countdown / 15)}`}
+                  style={{ transition: "stroke-dashoffset 0.9s linear" }}
+                  strokeLinecap="round"
+                />
+              </svg>
+              <div className="absolute inset-0 flex flex-col items-center justify-center">
+                <span className="text-2xl font-black text-[#006B3F]">{countdown}</span>
+                <span className="text-[9px] text-gray-400 font-medium">secs</span>
+              </div>
+            </div>
+            <p className="text-xs text-gray-500 mt-2">Auto-redirecting to your order in <span className="font-bold text-[#006B3F]">{countdown}s</span></p>
           </div>
 
           <button
