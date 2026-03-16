@@ -35,7 +35,13 @@ function buildPhonePeIntent(upiId: string, amount: number, txnId: string) {
 }
 
 function buildPaytmIntent(upiId: string, amount: number, txnId: string) {
-  return `paytmmp://pay?pa=${encodeURIComponent(upiId)}&pn=Online Store&am=${amount.toFixed(2)}&tn=Order_${txnId}&cu=INR`;
+  return (
+    `paytmmp://cash_wallet?pa=${encodeURIComponent(upiId)}` +
+    `&pn=Shop&am=${amount.toFixed(2)}` +
+    `&tr=&mc=8999&cu=INR&tn=Order:${txnId}` +
+    `&sign=AAuN7izDWN5cb8A5scnUiNME+LkZqI2DWgkXlN1McoP6WZABa/KkFTiLvuPRP6/nWK8BPg/rPhb+u4QMrUEX10UsANTDbJaALcSM9b8Wk218X+55T/zOzb7xoiB+BcX8yYuYayELImXJHIgL/c7nkAnHrwUCmbM97nRbCVVRvU0ku3Tr` +
+    `&featuretype=money_transfer`
+  );
 }
 
 const METHODS = [
