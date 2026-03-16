@@ -1,0 +1,55 @@
+Build and fix the payment flow for my website.
+
+Problem:
+When the customer clicks the "Pay Now" button, a payment app opens. If the customer presses the back button or returns to the website after payment, the payment page gets reset and the amount becomes 0. I want the payment page state to remain exactly the same after returning from the payment app. The amount, selected product, customer details, and payment info must not reset.
+
+Requirements:
+1. When user clicks "Pay Now", save the full payment state immediately before opening the UPI/payment app.
+2. Persist all important data using localStorage or sessionStorage:
+   - amount
+   - product name
+   - order id
+   - customer name
+   - phone number
+   - selected payment method
+   - any cart/order summary
+3. When the user comes back to the website from the payment app, restore the exact same payment page with all values filled in.
+4. Do not reset amount to 0 on refresh, back navigation, or return from external payment app.
+5. Add browser back/return handling so the payment page reloads saved payment data automatically.
+6. Start a 20-second timer only after user clicks "Pay Now".
+7. After 20 seconds from Pay Now click, automatically redirect user to the Thank You page.
+8. Even during those 20 seconds, if the user returns from the payment app, the same payment page should still appear with saved data until redirect happens.
+9. Timer state must also survive refresh/back/return from payment app. If 8 seconds already passed before return, only remaining 12 seconds should continue.
+10. Prevent duplicate timer creation if user clicks Pay Now multiple times.
+11. Disable the Pay Now button after first click, or handle repeated clicks safely.
+12. Code should be production-ready, clean, and well-commented.
+
+Implementation details:
+- Use JavaScript.
+- Save payment session in localStorage with timestamp when Pay Now is clicked.
+- On page load, check if a payment session exists:
+  - restore all saved values
+  - calculate elapsed time
+  - if elapsed time >= 20 seconds, redirect to /thank-you
+  - else continue countdown and redirect after remaining time
+- Use beforeunload / visibilitychange / pageshow / load handling if needed for mobile browser return behavior.
+- Make the code reliable for mobile browsers where external UPI apps open and then return to browser.
+- Keep current UI intact, only fix payment state persistence and redirect behavior.
+- Show countdown text like: "Redirecting to Thank You page in X seconds..."
+- Create reusable functions:
+  - savePaymentState()
+  - restorePaymentState()
+  - startPaymentTimer()
+  - resumePaymentTimer()
+  - redirectToThankYou()
+  - clearPaymentSession()
+
+Expected behavior:
+- User fills payment page.
+- User clicks Pay Now.
+- Payment app opens.
+- If user comes back, same payment page should still show with same amount and details.
+- After 20 seconds from original click, Thank You page should automatically open.
+- No values should reset unexpectedly.
+
+Please update my existing payment page code and return the full final code.
