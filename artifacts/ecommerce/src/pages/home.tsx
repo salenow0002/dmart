@@ -8,7 +8,7 @@ import { useAppAddToCart } from "@/hooks/use-ecommerce";
 import { useUIStore } from "@/store/use-ui-store";
 import { Link } from "wouter";
 import { useState, useEffect } from "react";
-import { Heart, Star, ShoppingCart, ChevronLeft, ChevronRight, Zap, Truck, Timer, Quote, Mail } from "lucide-react";
+import { Heart, Star, ShoppingCart, ChevronLeft, ChevronRight, Truck, Quote, Mail } from "lucide-react";
 import { fetchBanners } from "@/lib/settings-api";
 
 const CATEGORY_ICONS = [
@@ -26,40 +26,6 @@ function calcDiscount(price: number, original: number) {
   return Math.round(((original - price) / original) * 100);
 }
 
-function FlashSaleTimer() {
-  const [time, setTime] = useState({ hours: 0, minutes: 0, seconds: 0 });
-
-  useEffect(() => {
-    const endOfDay = new Date();
-    endOfDay.setHours(23, 59, 59, 999);
-    const tick = () => {
-      const now = new Date();
-      const diff = endOfDay.getTime() - now.getTime();
-      if (diff <= 0) return;
-      setTime({
-        hours: Math.floor(diff / 3600000),
-        minutes: Math.floor((diff % 3600000) / 60000),
-        seconds: Math.floor((diff % 60000) / 1000),
-      });
-    };
-    tick();
-    const t = setInterval(tick, 1000);
-    return () => clearInterval(t);
-  }, []);
-
-  const pad = (n: number) => String(n).padStart(2, '0');
-
-  return (
-    <div className="flex items-center gap-1">
-      {[time.hours, time.minutes, time.seconds].map((v, i) => (
-        <span key={i} className="flex items-center gap-1">
-          <span className="bg-[#1a4a2e] text-[#F7941D] font-mono font-bold text-xs px-2 py-1 rounded-md min-w-[28px] text-center border border-[#F7941D]/30">{pad(v)}</span>
-          {i < 2 && <span className="text-[#F7941D] font-black text-sm leading-none">:</span>}
-        </span>
-      ))}
-    </div>
-  );
-}
 
 interface BannerData {
   id: number;
@@ -133,7 +99,6 @@ export default function Home() {
 
   const categories = categoriesData?.categories || [];
   const allProducts = productsData?.products || [];
-  const featuredProducts = allProducts.filter(p => p.featured);
   const displayProducts = selectedCatId
     ? allProducts.filter(p => String(p.categoryId) === selectedCatId)
     : allProducts;
@@ -170,65 +135,6 @@ export default function Home() {
       <main className="flex-1 max-w-7xl mx-auto w-full px-3 sm:px-6 py-4 pb-20 sm:pb-4">
         <BannerCarousel />
 
-        {featuredProducts.length > 0 && (
-          <div className="mb-4">
-            <style>{`
-              @keyframes zap-glow { 0%,100%{filter:drop-shadow(0 0 2px #F7941D)} 50%{filter:drop-shadow(0 0 8px #F7941D) drop-shadow(0 0 14px #ffb347)} }
-              @keyframes badge-pulse { 0%,100%{box-shadow:0 0 0 0 rgba(247,148,29,0.5)} 50%{box-shadow:0 0 0 5px rgba(247,148,29,0)} }
-              @keyframes red-ping { 0%{transform:scale(1);opacity:1} 70%{transform:scale(2.2);opacity:0} 100%{transform:scale(2.2);opacity:0} }
-              @keyframes red-dot-pulse { 0%,100%{box-shadow:0 0 0 0 rgba(220,38,38,0.7)} 50%{box-shadow:0 0 0 6px rgba(220,38,38,0)} }
-              .zap-icon { animation: zap-glow 1s ease-in-out infinite; }
-              .flash-badge { animation: badge-pulse 1.5s ease-in-out infinite; }
-              .red-ping { animation: red-ping 1.2s cubic-bezier(0,0,0.2,1) infinite; }
-              .red-dot { animation: red-dot-pulse 1.2s ease-in-out infinite; }
-            `}</style>
-            <div className="bg-[#006B3F] rounded-t-lg px-3 py-2.5 flex items-center gap-3">
-              {/* Animated badge — fixed size so it never shifts layout */}
-              <div className="flash-badge flex items-center gap-1.5 bg-[#F7941D] px-2.5 py-1.5 rounded-lg shrink-0" style={{minWidth:52}}>
-                <span className="relative flex items-center justify-center w-4 h-4 shrink-0">
-                  <span className="red-ping absolute inline-block w-4 h-4 rounded-full bg-red-500 opacity-75"></span>
-                  <span className="red-dot relative inline-block w-2.5 h-2.5 rounded-full bg-red-600"></span>
-                </span>
-                <Zap className="zap-icon w-3.5 h-3.5 text-white fill-white shrink-0" />
-              </div>
-              <h2 className="text-white font-black text-sm tracking-wide whitespace-nowrap uppercase shrink-0">Flash Sale</h2>
-              <FlashSaleTimer />
-            </div>
-            <div className="bg-white rounded-b-lg p-4 shadow-sm overflow-x-auto">
-              <div className="flex gap-3" style={{ minWidth: "max-content" }}>
-                {featuredProducts.slice(0, 8).map(product => {
-                  const discount = calcDiscount(Number(product.price), Number(product.originalPrice));
-                  return (
-                    <div key={product.id} className="w-40 shrink-0 border border-gray-200 rounded hover:shadow-lg transition-shadow flex flex-col relative group">
-                      <Link href={`/product/${product.id}`} className="block relative overflow-hidden bg-gray-50 aspect-square">
-                        <img src={product.imageUrl || "https://images.unsplash.com/photo-1625937286074-9ca519d5d9df?w=400&q=80"} alt={product.name}
-                          className="w-full h-full object-contain p-2 hover:scale-105 transition-transform" />
-                        {discount >= 10 && <div className="absolute top-1 left-1 bg-[#006B3F] text-white text-[9px] font-bold px-1.5 py-0.5 rounded">{discount}% off</div>}
-                      </Link>
-                      <div className="p-2 flex flex-col flex-1">
-                        <Link href={`/product/${product.id}`} className="text-xs text-gray-800 hover:text-[#006B3F] line-clamp-2 font-medium">{product.name}</Link>
-                        <div className="flex items-center gap-1 mt-1">
-                          <span className="inline-flex items-center gap-0.5 bg-[#006B3F] text-white text-[9px] font-bold px-1 py-0.5 rounded">
-                            {product.rating || 4.5} <Star className="w-2 h-2 fill-white" />
-                          </span>
-                          <span className="text-[9px] text-gray-400">({(6000 + (product.id * 137) % 4000).toLocaleString('en-IN')})</span>
-                        </div>
-                        <div className="flex items-baseline gap-1 mt-1">
-                          <span className="text-sm font-bold text-gray-900">{formatCurrency(product.price)}</span>
-                          {product.originalPrice && <span className="text-[10px] text-gray-400 line-through">{formatCurrency(product.originalPrice)}</span>}
-                        </div>
-                        <button onClick={() => { vibrate(50); addToCart.mutate({ data: { productId: product.id, quantity: 1 } }); }}
-                          className="mt-2 w-full py-1.5 bg-[#F7941D] hover:bg-yellow-400 text-gray-900 text-[10px] font-bold rounded flex items-center justify-center gap-1">
-                          <ShoppingCart className="w-3 h-3" /> ADD
-                        </button>
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
-            </div>
-          </div>
-        )}
 
         <div className="bg-white rounded-lg shadow-sm">
           <div className="px-4 py-3 border-b flex items-center">
@@ -289,17 +195,6 @@ export default function Home() {
                 })}
               </div>
             )}
-          </div>
-        </div>
-        <div className="bg-gradient-to-r from-[#006B3F] to-[#004D2C] rounded-lg p-6 my-4">
-          <div className="flex flex-col md:flex-row items-center justify-between gap-4">
-            <div className="text-center md:text-left">
-              <h3 className="text-xl font-bold text-white mb-1">Bestsellers of the Week</h3>
-              <p className="text-red-100 text-sm">Handpicked top-selling products at unbeatable prices</p>
-            </div>
-            <Link href="/products" className="bg-[#F7941D] text-gray-900 font-bold px-6 py-2.5 rounded-lg hover:bg-yellow-400 text-sm shrink-0">
-              Shop Bestsellers
-            </Link>
           </div>
         </div>
 
