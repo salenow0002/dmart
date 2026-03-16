@@ -65,7 +65,7 @@ export default function PaymentPage() {
 
   useEffect(() => {
     if (!appOpened || !placedOrderId) return;
-    setCountdown(15);
+    setCountdown(20);
     const interval = setInterval(() => {
       setCountdown(prev => {
         if (prev <= 1) {
@@ -115,59 +115,79 @@ export default function PaymentPage() {
 
   if (appOpened && placedOrderId) {
     return (
-      <div className="min-h-screen bg-gray-50 flex flex-col items-center justify-center px-6 text-center">
-        <div className="bg-white rounded-3xl border border-gray-200 shadow-lg p-8 w-full max-w-sm">
-          <div className="text-6xl mb-4">
-            {method === "phonepe" ? "📱" : "💳"}
+      <div className="min-h-screen flex flex-col items-center justify-center px-5 relative overflow-hidden"
+        style={{ background: "linear-gradient(135deg,#006B3F 0%,#004D2C 50%,#003320 100%)" }}>
+        <style>{`
+          @keyframes pop-in { 0%{transform:scale(0) rotate(-20deg);opacity:0} 70%{transform:scale(1.15) rotate(3deg)} 100%{transform:scale(1) rotate(0deg);opacity:1} }
+          @keyframes float-up { 0%{transform:translateY(0) rotate(0deg);opacity:1} 100%{transform:translateY(-120px) rotate(20deg);opacity:0} }
+          @keyframes pulse-ring { 0%,100%{box-shadow:0 0 0 0 rgba(247,148,29,0.4)} 50%{box-shadow:0 0 0 16px rgba(247,148,29,0)} }
+          @keyframes shimmer-ty { 0%{background-position:-200% center} 100%{background-position:200% center} }
+          .ty-check { animation: pop-in 0.6s cubic-bezier(0.34,1.56,0.64,1) forwards; }
+          .ty-pulse { animation: pulse-ring 2s ease-in-out infinite; }
+          .ty-float { animation: float-up 2.5s ease-out forwards; }
+          .ty-shimmer { background: linear-gradient(90deg,#fff 0%,#F7941D 40%,#fff 60%,#F7941D 100%); background-size:200% auto; -webkit-background-clip:text; -webkit-text-fill-color:transparent; animation: shimmer-ty 2.5s linear infinite; }
+        `}</style>
+
+        {/* Floating confetti particles */}
+        {["🎉","⭐","🎊","✨","💛","🌟","🎈","💚"].map((e, i) => (
+          <span key={i} className="ty-float absolute text-2xl pointer-events-none select-none"
+            style={{ left:`${10 + i * 11}%`, top:`${20 + (i % 3) * 20}%`, animationDelay:`${i * 0.3}s`, animationDuration:`${2 + i * 0.4}s` }}>
+            {e}
+          </span>
+        ))}
+
+        <div className="w-full max-w-sm z-10">
+          {/* Big check circle */}
+          <div className="flex justify-center mb-6">
+            <div className="ty-check ty-pulse w-28 h-28 rounded-full bg-[#F7941D] flex items-center justify-center shadow-2xl">
+              <CheckCircle2 className="w-14 h-14 text-white" strokeWidth={2.5} />
+            </div>
           </div>
-          <h2 className="text-xl font-bold text-gray-800 mb-1">
-            {method === "phonepe" ? "PhonePe" : "Paytm"} opened!
-          </h2>
-          <p className="text-sm text-gray-500 mb-1">Complete payment of</p>
-          <p className="text-2xl font-black text-[#006B3F] mb-4">{formatCurrency(total)}</p>
+
+          {/* Thank You heading */}
+          <h1 className="ty-shimmer text-4xl font-black text-center mb-1 tracking-tight">Thank You!</h1>
+          <p className="text-green-200 text-center text-sm font-medium mb-6">Your order has been placed successfully 🎊</p>
+
+          {/* Order summary card */}
+          <div className="bg-white/10 backdrop-blur-sm rounded-2xl p-5 mb-6 border border-white/20">
+            <div className="flex justify-between items-center mb-3">
+              <span className="text-green-200 text-xs font-medium">Order Number</span>
+              <span className="text-white font-black text-sm">#{placedOrderId}</span>
+            </div>
+            <div className="flex justify-between items-center mb-3">
+              <span className="text-green-200 text-xs font-medium">Amount Paid</span>
+              <span className="text-[#F7941D] font-black text-lg">{formatCurrency(total)}</span>
+            </div>
+            <div className="flex justify-between items-center">
+              <span className="text-green-200 text-xs font-medium">Payment via</span>
+              <span className="text-white font-semibold text-sm">{method === "phonepe" ? "PhonePe" : "Paytm"}</span>
+            </div>
+          </div>
 
           {/* Countdown ring */}
-          <div className="flex flex-col items-center mb-5">
+          <div className="flex flex-col items-center mb-6">
             <div className="relative w-20 h-20">
               <svg className="w-20 h-20 -rotate-90" viewBox="0 0 80 80">
-                <circle cx="40" cy="40" r="34" fill="none" stroke="#e5e7eb" strokeWidth="6" />
-                <circle
-                  cx="40" cy="40" r="34" fill="none"
-                  stroke="#006B3F" strokeWidth="6"
+                <circle cx="40" cy="40" r="34" fill="none" stroke="rgba(255,255,255,0.15)" strokeWidth="5" />
+                <circle cx="40" cy="40" r="34" fill="none" stroke="#F7941D" strokeWidth="5"
                   strokeDasharray={`${2 * Math.PI * 34}`}
-                  strokeDashoffset={`${2 * Math.PI * 34 * (1 - countdown / 15)}`}
+                  strokeDashoffset={`${2 * Math.PI * 34 * (1 - countdown / 20)}`}
                   style={{ transition: "stroke-dashoffset 0.9s linear" }}
-                  strokeLinecap="round"
-                />
+                  strokeLinecap="round" />
               </svg>
               <div className="absolute inset-0 flex flex-col items-center justify-center">
-                <span className="text-2xl font-black text-[#006B3F]">{countdown}</span>
-                <span className="text-[9px] text-gray-400 font-medium">secs</span>
+                <span className="text-2xl font-black text-white">{countdown}</span>
+                <span className="text-[9px] text-green-300 font-medium">secs</span>
               </div>
             </div>
-            <p className="text-xs text-gray-500 mt-2">Auto-redirecting to your order in <span className="font-bold text-[#006B3F]">{countdown}s</span></p>
+            <p className="text-green-200 text-xs mt-2">Taking you to your order in <span className="font-bold text-white">{countdown}s</span></p>
           </div>
 
-          <button
-            onClick={goToOrder}
-            className="w-full py-3.5 bg-[#006B3F] hover:bg-green-800 text-white font-bold rounded-2xl text-sm flex items-center justify-center gap-2 mb-3"
-          >
-            <CheckCircle2 className="w-5 h-5" /> I've Paid — View My Order
+          {/* Track order button */}
+          <button onClick={goToOrder}
+            className="w-full py-4 bg-[#F7941D] hover:bg-yellow-400 text-gray-900 font-black rounded-2xl text-sm flex items-center justify-center gap-2 shadow-lg">
+            <CheckCircle2 className="w-5 h-5" /> Track My Order →
           </button>
-
-          <button
-            onClick={() => {
-              const retryLink = method === "phonepe"
-                ? buildPhonePeIntent(UPI_ADDRESS, total, `DMR${placedOrderId}r`)
-                : buildPaytmIntent(UPI_ADDRESS, total, `DMR${placedOrderId}r`);
-              window.location.href = retryLink;
-            }}
-            className="w-full py-2.5 border border-gray-200 text-gray-600 font-medium rounded-2xl text-xs hover:bg-gray-50"
-          >
-            App didn't open? Try again
-          </button>
-
-          <p className="text-[10px] text-gray-400 mt-3">Order #{placedOrderId} • Will be confirmed after payment</p>
         </div>
       </div>
     );
