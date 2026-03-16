@@ -235,10 +235,25 @@ export default function ProductDetails() {
   const [activeImage, setActiveImage] = useState(0);
   const [, setLocation] = useLocation();
   const [specsOpen, setSpecsOpen] = useState(true);
+  const [imgFade, setImgFade] = useState(true);
 
   useEffect(() => {
     window.scrollTo({ top: 0, left: 0, behavior: "instant" });
   }, [id]);
+
+  useEffect(() => {
+    if (!product) return;
+    const imgs = product?.images?.length ? product.images : [product?.imageUrl || ""];
+    if (imgs.length <= 1) return;
+    const timer = setInterval(() => {
+      setImgFade(false);
+      setTimeout(() => {
+        setActiveImage(prev => (prev + 1) % imgs.length);
+        setImgFade(true);
+      }, 400);
+    }, 3500);
+    return () => clearInterval(timer);
+  }, [product]);
 
   useEffect(() => {
     if (product) {
@@ -331,10 +346,16 @@ export default function ProductDetails() {
                   {/* Image Gallery */}
                   <div className="md:col-span-2 p-6 flex flex-col items-center border-r border-gray-100">
                     <div className="relative w-full max-w-sm aspect-square bg-gray-50 rounded-lg overflow-hidden mb-3">
+                      <style>{`
+                        @keyframes img-fade-in { from { opacity: 0; transform: scale(1.03); } to { opacity: 1; transform: scale(1); } }
+                        .img-fade { animation: img-fade-in 0.5s ease-out forwards; }
+                        .img-fade-out { opacity: 0; transform: scale(1.03); transition: opacity 0.4s ease, transform 0.4s ease; }
+                      `}</style>
                       <img
+                        key={activeImage}
                         src={images[activeImage]}
                         alt={product.name}
-                        className="w-full h-full object-contain p-4"
+                        className={`w-full h-full object-contain p-4 ${imgFade ? 'img-fade' : 'img-fade-out'}`}
                         onError={(e) => { (e.target as HTMLImageElement).src = "https://images.unsplash.com/photo-1625937286074-9ca519d5d9df?w=800&q=80"; }}
                       />
                       {discount >= 10 && (
@@ -351,7 +372,7 @@ export default function ProductDetails() {
                     {images.length > 1 && (
                       <div className="flex gap-2 flex-wrap justify-center">
                         {images.map((img, idx) => (
-                          <button key={idx} onClick={() => setActiveImage(idx)}
+                          <button key={idx} onClick={() => { setImgFade(false); setTimeout(() => { setActiveImage(idx); setImgFade(true); }, 400); }}
                             className={`w-14 h-14 rounded border-2 overflow-hidden transition-all ${activeImage === idx ? 'border-[#006B3F]' : 'border-gray-200 hover:border-gray-400'}`}>
                             <img src={img} alt="" className="w-full h-full object-contain"
                               onError={(e) => { (e.target as HTMLImageElement).src = "https://images.unsplash.com/photo-1625937286074-9ca519d5d9df?w=400&q=80"; }} />
